@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INPSICONNET · Mi cuenta</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/acceso.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="/">INPSICONNET</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/cuenta">Mi cuenta</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div id="cuenta-cargando" class="acceso">
+    <div class="acceso-caja">
+      <p>Cargando tu cuenta…</p>
+    </div>
+  </div>
+
+  <div id="contenido-privado" hidden>
+
+    <section class="cuenta-banner">
+      <div class="contenedor cuenta-banner-fila">
+        <div>
+          <p class="eyebrow">Área personal</p>
+          <h1>Hola, <span id="cuenta-nombre"></span></h1>
+          <p id="cuenta-email" class="ayuda"></p>
+          <span id="cuenta-rol" class="chip-rol"></span>
+        </div>
+        <div class="cuenta-banner-acciones">
+          <button id="btn-salir" class="boton claro" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="animo">
+      <div class="contenedor">
+        <h2>¿Cómo llegas hoy?</h2>
+        <p class="intro">Elige lo que más se parezca a tu momento. No hay respuestas correctas.</p>
+        <div class="animo-grupo">
+          <input type="radio" name="animo" id="a1"><label for="a1">Tranquilo/a</label>
+          <input type="radio" name="animo" id="a2"><label for="a2">Cansado/a</label>
+          <input type="radio" name="animo" id="a3"><label for="a3">Abrumado/a</label>
+          <input type="radio" name="animo" id="a4"><label for="a4">Frustrado/a</label>
+          <div class="animo-msg m1"><h3>Aprovecha esa calma</h3><p>Es un buen momento para probar una estrategia nueva con tu grupo. Elige una sola y observa cómo responden los niños.</p></div>
+          <div class="animo-msg m2"><h3>El cansancio es información</h3><p>Acompañar requiere mucha energía. Haz una pausa de 5 minutos hoy, sin culpa, y reduce una tarea de tu lista.</p></div>
+          <div class="animo-msg m3"><h3>Una cosa a la vez</h3><p>Elige lo único que no puede esperar y deja el resto para después. Respira con el círculo de arriba durante un minuto.</p></div>
+          <div class="animo-msg m4"><h3>La frustración también cuenta</h3><p>No significa que lo estés haciendo mal. Cambia de entorno un momento, toma agua y, si puedes, habla con un colega de confianza.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estrategias">
+      <div class="contenedor">
+        <h2>Estrategias didácticas inclusivas</h2>
+        <p class="intro">Ideas prácticas según las necesidades del niño. Cada niño es distinto: úsalas como punto de partida y adáptalas.</p>
+
+        <div class="tabs">
+          <input type="radio" name="tab" id="t1" checked>
+          <input type="radio" name="tab" id="t2">
+          <input type="radio" name="tab" id="t3">
+          <input type="radio" name="tab" id="t4">
+          <input type="radio" name="tab" id="t5">
+          <input type="radio" name="tab" id="t6">
+          <div class="tablist">
+            <label for="t1">Autismo</label>
+            <label for="t2">Discapacidad intelectual</label>
+            <label for="t3">Visual</label>
+            <label for="t4">Auditiva</label>
+            <label for="t5">Motriz</label>
+            <label for="t6">TDAH</label>
+          </div>
+
+          <div class="paneles">
+            <div class="panel" id="p1">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Agenda visual</h3><p>Muestra la rutina del día con pictogramas y avisa con anticipación cuando algo vaya a cambiar.</p></div>
+                <div class="estrategia"><h3>Rincón de calma</h3><p>Un espacio tranquilo, con poca luz y objetos sensoriales, al que el niño pueda ir cuando lo necesite.</p></div>
+                <div class="estrategia"><h3>Instrucciones breves</h3><p>Una indicación por vez, con palabras concretas y apoyo visual.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> la repetición cansa. Alterna las actividades de alta exigencia con momentos de calma, también para ti.</p>
+            </div>
+            <div class="panel" id="p2">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Tareas en pasos pequeños</h3><p>Divide cada actividad en pasos cortos y celebra cada logro, no solo el resultado final.</p></div>
+                <div class="estrategia"><h3>Aprender haciendo</h3><p>Usa objetos reales, juegos y experiencias de la vida diaria para enseñar conceptos.</p></div>
+                <div class="estrategia"><h3>Repetición con variedad</h3><p>Practica la misma habilidad en distintos contextos para que se afiance.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> el progreso puede ser lento y aun así real. Anota un avance pequeño cada semana.</p>
+            </div>
+            <div class="panel" id="p3">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Materiales táctiles</h3><p>Texturas, relieves y objetos que se puedan explorar con las manos.</p></div>
+                <div class="estrategia"><h3>Describe lo que haces</h3><p>Narra en voz alta lo que ocurre en el aula y presenta cada espacio y cada persona.</p></div>
+                <div class="estrategia"><h3>Entorno predecible</h3><p>Mantén los muebles en el mismo lugar y avisa antes de cualquier cambio.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> pide ayuda a especialistas en braille y movilidad; no tienes que saberlo todo.</p>
+            </div>
+            <div class="panel" id="p4">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Habla de frente</h3><p>Mira al niño, con buena luz sobre tu rostro, y evita hablar mientras escribes en la pizarra.</p></div>
+                <div class="estrategia"><h3>Apoyos visuales</h3><p>Usa imágenes, gestos, texto escrito y, si corresponde, lengua de señas.</p></div>
+                <div class="estrategia"><h3>Reduce el ruido</h3><p>Elige un lugar cercano al docente y con poco eco para el niño.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> aprender nuevas formas de comunicarte también es un cambio grande. Ten paciencia contigo.</p>
+            </div>
+            <div class="panel" id="p5">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Espacios accesibles</h3><p>Pasillos amplios, mesas a la altura adecuada y materiales al alcance de la mano.</p></div>
+                <div class="estrategia"><h3>Adapta el instrumento</h3><p>Lápices con agarre grueso, tabletas o pulsadores para que participe en la actividad.</p></div>
+                <div class="estrategia"><h3>Tiempo extra</h3><p>Da más tiempo para responder y movilizarse, sin presionar.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> cuida tu espalda al levantar o mover a los niños y pide apoyo físico cuando lo necesites.</p>
+            </div>
+            <div class="panel" id="p6">
+              <div class="estrategias">
+                <div class="estrategia"><h3>Actividades cortas</h3><p>Bloques de 10 a 15 minutos con pausas de movimiento entre uno y otro.</p></div>
+                <div class="estrategia"><h3>Refuerzo positivo</h3><p>Señala con claridad lo que sí hace bien y dilo en el momento.</p></div>
+                <div class="estrategia"><h3>Menos distracciones</h3><p>Ubícalo cerca de ti y lejos de ventanas o puertas, con un espacio ordenado.</p></div>
+              </div>
+              <p class="paraTi"><strong>Para ti:</strong> su energía no es un reto hacia ti. Respira antes de responder.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="autocuidado">
+      <div class="contenedor">
+        <h2>Pausas para cuidarte</h2>
+        <p class="intro">Ejercicios breves que puedes hacer entre actividades, en el recreo o al llegar a casa.</p>
+        <ul class="pausas" id="lista-pausas">
+          <li><strong>Respiración 4-6</strong>Inhala por la nariz contando hasta 4 y exhala lento contando hasta 6.<span class="tiempo">1 minuto</span></li>
+          <li><strong>Suelta los hombros</strong>Levántalos hacia las orejas, sostén 3 segundos y déjalos caer. Repite tres veces.<span class="tiempo">1 minuto</span></li>
+          <li><strong>Mira a tu alrededor</strong>Nombra cinco cosas que ves, cuatro que oyes y tres que puedes tocar.<span class="tiempo">2 minutos</span></li>
+          <li><strong>Escribe una línea</strong>Anota algo que salió bien hoy, por pequeño que sea.<span class="tiempo">3 minutos</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="contenedor">
+        <h2>Recursos para seguir</h2>
+        <p class="intro">Materiales, comunidades y ayuda profesional para continuar acompañando.</p>
+        <div class="recursos" id="lista-recursos">
+          <article><h3>Guías para el aula</h3><p>Materiales sobre diseño universal del aprendizaje y adaptaciones curriculares.</p></article>
+          <article><h3>Comunidad de apoyo</h3><p>Grupos de docentes y cuidadores para compartir experiencias y dudas.</p></article>
+          <article><h3>Ayuda profesional</h3><p>Datos de psicólogos y servicios de salud mental disponibles cerca de ti.</p></article>
+        </div>
+        <p class="aviso">Este sitio ofrece orientación general y no reemplaza la atención de un profesional. Si sientes que no puedes más, busca ayuda de un psicólogo o de una línea de atención de tu país.</p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contenedor">
+        <h2>Escríbenos</h2>
+        <p class="intro">¿Tienes dudas, sugerencias o quieres compartir tu experiencia? Te leemos y te respondemos por correo.</p>
+        <form id="form-contacto" class="form-contacto" novalidate>
+          <div class="form-fila">
+            <label>Nombre
+              <input name="nombre" type="text" maxlength="120" autocomplete="name" required>
+            </label>
+            <label>Correo electrónico
+              <input name="email" type="email" maxlength="254" autocomplete="email" required>
+            </label>
+          </div>
+          <label>Mensaje
+            <textarea name="mensaje" rows="4" maxlength="2000" required></textarea>
+          </label>
+          <div class="form-acciones">
+            <button class="boton" type="submit">Enviar mensaje</button>
+            <p id="contacto-estado" class="form-estado" role="status" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="cuenta-ajustes">
+      <div class="contenedor">
+        <h2>Seguridad de tu cuenta</h2>
+        <p class="intro">Cambia tu contraseña cuando lo necesites.</p>
+        <div id="acceso-error" class="alerta" role="alert" hidden></div>
+        <div id="acceso-exito" class="alerta alerta-exito" role="status" hidden></div>
+        <form id="form-password" class="form-acceso" novalidate>
+          <label>Contraseña actual
+            <input name="actual" type="password" autocomplete="current-password" required>
+          </label>
+          <label>Nueva contraseña
+            <input name="nueva" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label>Repite la nueva contraseña
+            <input name="repetir" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <button class="boton" type="submit">Actualizar contraseña</button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>INPSICONNET · Hecho con cariño para quienes acompañan</p>
+  </div>
+</footer>
+
+<dialog id="reloj" class="reloj" aria-labelledby="reloj-titulo">
+  <div class="reloj-interior">
+    <p class="reloj-etiqueta">Pausa guiada</p>
+    <h2 id="reloj-titulo">Pausa</h2>
+
+    <div class="reloj-circulo">
+      <svg class="reloj-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle class="reloj-pista" cx="100" cy="100" r="88"></circle>
+        <circle class="reloj-progreso" id="reloj-progreso" cx="100" cy="100" r="88"></circle>
+      </svg>
+      <div class="reloj-orbita" aria-hidden="true"></div>
+      <div class="reloj-tiempo">
+        <span id="reloj-cuenta" role="timer" aria-live="off">01:00</span>
+        <span class="reloj-estado" id="reloj-estado">Listo</span>
+      </div>
+    </div>
+
+    <div class="reloj-controles">
+      <button id="reloj-pausar" class="boton claro" type="button">Pausar</button>
+      <button id="reloj-cerrar" class="boton" type="button">Terminar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/menu.js" defer></script>
+<script src="/animaciones.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/acceso.js" defer></script>
+</body>
+</html>

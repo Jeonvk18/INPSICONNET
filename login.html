@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INPSICONNET · Iniciar sesión</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/acceso.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="/">INPSICONNET</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/registro">Crear cuenta</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="acceso">
+  <div class="acceso-caja">
+    <p class="acceso-eyebrow">Tu espacio</p>
+    <h1>Iniciar sesión</h1>
+    <p class="intro">Entra a tu cuenta de INPSICONNET.</p>
+
+    <div id="acceso-error" class="alerta" role="alert" hidden></div>
+
+    <form id="form-login" class="form-acceso" novalidate>
+      <label>Correo electrónico
+        <input name="email" type="email" autocomplete="username" maxlength="254" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+
+    <p class="acceso-pie">¿No tienes cuenta? <a href="/registro">Crear una cuenta</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>INPSICONNET · Hecho con cariño para quienes acompañan</p>
+  </div>
+</footer>
+
+<script src="/menu.js" defer></script>
+<script src="/animaciones.js" defer></script>
+<script src="/acceso.js" defer></script>
+</body>
+</html>

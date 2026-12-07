@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INPSICONNET · Crear cuenta</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/acceso.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="/">INPSICONNET</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/login">Iniciar sesión</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="acceso">
+  <div class="acceso-caja">
+    <p class="acceso-eyebrow">Únete</p>
+    <h1>Crear una cuenta</h1>
+    <p class="intro">Es gratis y te permite tener tu espacio dentro de INPSICONNET.</p>
+
+    <div id="acceso-error" class="alerta" role="alert" hidden></div>
+
+    <form id="form-registro" class="form-acceso" novalidate>
+      <label>Nombre
+        <input name="nombre" type="text" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>Correo electrónico
+        <input name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label>Repite la contraseña
+        <input name="password2" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="acceso-nota">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+      <button class="boton" type="submit">Crear cuenta</button>
+    </form>
+
+    <p class="acceso-pie">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p>INPSICONNET · Hecho con cariño para quienes acompañan</p>
+  </div>
+</footer>
+
+<script src="/menu.js" defer></script>
+<script src="/animaciones.js" defer></script>
+<script src="/acceso.js" defer></script>
+</body>
+</html>
