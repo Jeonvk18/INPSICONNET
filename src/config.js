@@ -19,6 +19,6 @@ export const config = {
   sessionTtlHours: Number(process.env.SESSION_TTL_HOURS || 8),
   isProduction: process.env.NODE_ENV === 'production',
   adminEmail: process.env.ADMIN_EMAIL || 'admin@inpsiconnet.org',
-  adminPassword: process.env.ADMIN_PASSWORD || 'Admin1234!',
+  adminPassword: process.env.ADMIN_PASSWORD || null,
   adminName: process.env.ADMIN_NAME || 'Administrador',
 };

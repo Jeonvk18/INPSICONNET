@@ -8,6 +8,13 @@ const server = app.listen(config.port, config.host, () => {
   console.log(`  Admin:    http://${config.host}:${config.port}/admin`);
   console.log(`  API:      http://${config.host}:${config.port}/api/salud`);
   console.log(`  Entorno:  ${config.isProduction ? 'producción' : 'desarrollo'}\n`);
+
+  if (config.isProduction && process.env.TRUST_PROXY !== '1') {
+    console.warn(
+      '  Aviso: TRUST_PROXY no está activo. Detrás de un proxy inverso, req.ip será la IP del\n' +
+        '  proxy y los límites de intentos se compartirán entre todos los usuarios.\n'
+    );
+  }
 });
 
 function cerrar(senal) {

@@ -76,7 +76,7 @@ No hay dependencias nativas: el único paquete de producción es `express`.
 
 ## Requisitos
 
-- **Node.js 22.5 o superior** (necesario para `node:sqlite`; probado con Node 26).
+- **Node.js 22.13 o superior** (necesario para `node:sqlite` sin flags; probado con Node 26).
 - npm.
 
 ---
@@ -116,7 +116,7 @@ Copia `.env.example` a `.env` para cambiar la configuración. El archivo `.env` 
 | `NODE_ENV` | — | `production` activa cookies `Secure` y HSTS |
 | `ADMIN_NAME` | `Administrador` | Nombre del admin inicial |
 | `ADMIN_EMAIL` | `admin@inpsiconnet.org` | Correo del admin inicial |
-| `ADMIN_PASSWORD` | `Admin1234!` | Contraseña del admin inicial |
+| `ADMIN_PASSWORD` | sin valor | Contraseña del admin inicial. Obligatoria en producción; en desarrollo se genera una aleatoria si falta |
 | `TRUST_PROXY` | — | `1` si hay un proxy inverso delante |
 
 Las variables del administrador inicial **solo se usan si la base de datos no tiene usuarios**.
@@ -125,11 +125,12 @@ Las variables del administrador inicial **solo se usan si la base de datos no ti
 
 ## Credenciales iniciales
 
-| Correo | Contraseña |
-| --- | --- |
-| `admin@inpsiconnet.org` | `Admin1234!` |
+El usuario administrador se crea con `ADMIN_EMAIL` (por defecto `admin@inpsiconnet.org`).
 
-> Cámbialas desde **Mi cuenta** en el panel o define otras en `.env` antes del primer arranque.
+- **Producción**: `ADMIN_PASSWORD` es obligatoria y no puede ser una clave conocida. Si falta o es una clave de ejemplo, el servidor no arranca.
+- **Desarrollo**: si no defines `ADMIN_PASSWORD`, se genera una clave aleatoria y se muestra una sola vez en la consola al crear el administrador.
+
+> Cambia la contraseña desde **Mi cuenta** en el panel después del primer acceso. Las bases de datos ya existentes conservan la contraseña actual del administrador hasta que se cambie.
 
 ---
 
@@ -186,7 +187,7 @@ La cuenta `/cuenta` se muestra solo después de validar la sesión (`/api/auth/m
 - Las secciones del sitio (ánimo, estrategias, pausas, recursos y contacto).
 - Cambio de contraseña y cierre de sesión.
 
-El contenido de estrategias, pausas y recursos se carga desde `/api/public/contenido`; si la API no responde se mantiene el contenido estático de respaldo del HTML. El formulario de contacto envía mensajes a `/api/mensajes`, que aparecen en el panel.
+El contenido de estrategias, pausas y recursos se carga desde `/api/public/contenido`, que requiere sesión; el HTML de `/cuenta` no incluye ese contenido estático. El formulario de contacto envía mensajes a `/api/mensajes`, que aparecen en el panel.
 
 ---
 
@@ -258,11 +259,11 @@ Las peticiones que modifican datos deben enviar la cabecera **`X-CSRF-Token`** c
 - **Pausas**: `titulo`, `descripcion`, `duracion`, `orden`, `activo`.
 - **Recursos**: `titulo`, `descripcion`, `url` (http/https o vacío), `orden`, `activo`.
 
-### Contenido público
+### Contenido del área personal
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
-| `GET` | `/api/public/contenido` | Estrategias, pausas y recursos activos (sin autenticación) |
+| `GET` | `/api/public/contenido` | Estrategias, pausas y recursos activos (requiere sesión) |
 
 ### Mensajes
 
@@ -288,6 +289,11 @@ Las peticiones que modifican datos deben enviar la cabecera **`X-CSRF-Token`** c
 INPSICONNET/
 ├── server.js                 Arranque del servidor y cierre ordenado
 ├── package.json
+├── Dockerfile                Imagen portable de despliegue
+├── render.yaml               Blueprint para Render
+├── fly.toml                  Configuración para Fly.io
+├── .node-version             Versión de Node para la plataforma
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
 ├── README.md
@@ -365,8 +371,10 @@ La base se actualiza sola al arrancar. Por ejemplo, si una base antigua solo per
 - **Sesiones**: token aleatorio de 32 bytes; en la base solo se guarda su hash SHA-256.
 - **Cookies**: `HttpOnly`, `SameSite=Strict`, `Secure` en producción y caducidad configurable.
 - **CSRF**: token por sesión en la cabecera `X-CSRF-Token` + validación de `Origin`.
-- **Fuerza bruta**: límite de intentos por IP y bloqueo temporal tras fallos repetidos.
-- **Límites de peticiones**: general de la API, login, registro y mensajes públicos.
+- **Fuerza bruta**: límite de intentos por IP y bloqueo temporal tras fallos repetidos. Si el sitio está detrás de un proxy, define `TRUST_PROXY=1` para que se use la IP real del cliente.
+- **Límites de peticiones**: general de la API, login, registro, cambio de contraseña y mensajes públicos.
+- **Sesiones**: al iniciar sesión se cierran las sesiones anteriores del usuario; también se cierran al cambiar la contraseña.
+- **Registro**: el error no confirma si el correo existe. Queda como riesgo aceptado que el código de estado aún puede inferirlo; eliminarlo del todo requiere verificación por correo.
 - **SQL**: consultas preparadas y parametrizadas.
 - **Validación**: todos los datos de entrada (longitudes, correos, contraseñas, roles, URLs, números).
 - **Cabeceras**: Content-Security-Policy, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y HSTS en producción.
@@ -418,7 +426,8 @@ NODE_ENV=production ADMIN_PASSWORD="una-clave-larga" npm start
 Recomendaciones:
 
 - Servir bajo **HTTPS**: en producción la cookie es `Secure` y no viaja por HTTP.
-- Definir `TRUST_PROXY=1` si hay nginx, Caddy u otro proxy inverso.
+- Definir `ADMIN_PASSWORD` con una clave larga y única antes del primer arranque.
+- Definir `TRUST_PROXY=1` si hay nginx, Caddy u otro proxy inverso. Sin él, todas las peticiones parecen venir de la misma IP y los límites de intentos afectan a todos los usuarios a la vez.
 - Cambiar la contraseña inicial desde el panel.
 - Hacer copias de seguridad de `data/inpsiconnet.db` (incluye usuarios y contenido).
 - Mantener `data/` y `.env` fuera del control de versiones (ya están en `.gitignore`).

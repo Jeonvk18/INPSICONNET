@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { db } from '../db.js';
-import { requiereCsrf, requiereEquipo } from '../middleware.js';
+import { requiereCsrf, requiereEquipo, requiereSesion } from '../middleware.js';
 import { HttpError, aEntero, texto } from '../validate.js';
 
 const CATEGORIAS = ['autismo', 'intelectual', 'visual', 'auditiva', 'motriz', 'tdah'];
@@ -122,11 +122,11 @@ export const recursosRouter = crearCrud({
   },
 });
 
-/* --------------------------- Contenido público ---------------------------- */
+/* ----------------------- Contenido del área personal ---------------------- */
 
 export const contenidoPublicoRouter = Router();
 
-contenidoPublicoRouter.get('/contenido', (req, res) => {
+contenidoPublicoRouter.get('/contenido', requiereSesion, (req, res) => {
   const estrategias = db
     .prepare(
       `SELECT id, categoria, titulo, descripcion, orden FROM estrategias

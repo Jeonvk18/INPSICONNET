@@ -8,7 +8,7 @@ import {
   destroySession,
   serializeCookie,
 } from '../sessions.js';
-import { requiereCsrf, requiereSesion } from '../middleware.js';
+import { requiereCsrf, requiereSesion, limitar } from '../middleware.js';
 import { HttpError, errorPassword, normalizarEmail, texto } from '../validate.js';
 import { DUMMY_HASH, hashPassword, verifyPassword } from '../password.js';
 
@@ -76,6 +76,8 @@ router.post('/login', (req, res) => {
   );
 
   const session = createSession(user.id);
+  // Cierra las sesiones anteriores del usuario; conserva la que se acaba de crear.
+  destroyOtherSessions(user.id, session.token);
   res.setHeader(
     'Set-Cookie',
     serializeCookie(SESSION_COOKIE, session.token, {
@@ -106,7 +108,9 @@ router.post('/registro', (req, res) => {
   }
 
   const existente = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
-  if (existente) throw new HttpError(409, 'Ya existe una cuenta con ese correo. Inicia sesión.');
+  if (existente) {
+    throw new HttpError(409, 'No se pudo crear la cuenta con esos datos. Si ya tienes una, inicia sesión.');
+  }
 
   const resultado = db
     .prepare(
@@ -146,7 +150,14 @@ router.get('/me', (req, res) => {
   res.json({ user: req.user, csrfToken: req.csrfToken });
 });
 
-router.post('/cambiar-password', requiereSesion, requiereCsrf, (req, res) => {
+const limitarCambioPassword = limitar({
+  ventanaMs: 15 * 60 * 1000,
+  maximo: 10,
+  clave: (req) => `cambiar-password:${req.user.id}`,
+  mensaje: 'Demasiados intentos de cambio de contraseña. Espera 15 minutos e inténtalo de nuevo.',
+});
+
+router.post('/cambiar-password', requiereSesion, requiereCsrf, limitarCambioPassword, (req, res) => {
   const body = req.body ?? {};
   const actual = typeof body.actual === 'string' ? body.actual : '';
   const nueva = body.nueva;

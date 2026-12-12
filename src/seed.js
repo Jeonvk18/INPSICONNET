@@ -1,7 +1,29 @@
+import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { config } from './config.js';
 import { db } from './db.js';
 import { hashPassword } from './password.js';
+
+const CLAVES_CONOCIDAS = new Set(['Admin1234!', 'CAMBIA_ESTA_CLAVE_123']);
+
+function validarPasswordAdmin() {
+  if (!config.isProduction) return;
+  if (!config.adminPassword) {
+    throw new Error(
+      'ADMIN_PASSWORD es obligatoria en producción. Define una contraseña segura antes de arrancar.'
+    );
+  }
+  if (CLAVES_CONOCIDAS.has(config.adminPassword)) {
+    throw new Error(
+      'ADMIN_PASSWORD usa una contraseña conocida. Define una clave distinta antes de arrancar.'
+    );
+  }
+}
+
+function passwordAdmin() {
+  if (config.adminPassword) return { password: config.adminPassword, generada: false };
+  return { password: crypto.randomBytes(12).toString('base64url'), generada: true };
+}
 
 const ESTRATEGIAS = [
   ['autismo', 'Agenda visual', 'Muestra la rutina del día con pictogramas y avisa con anticipación cuando algo vaya a cambiar.'],
@@ -39,19 +61,25 @@ const RECURSOS = [
 
 export function sembrar({ silencioso = false } = {}) {
   const avisos = [];
+  validarPasswordAdmin();
 
   const { n: totalUsuarios } = db.prepare('SELECT COUNT(*) AS n FROM users').get();
   if (totalUsuarios === 0) {
+    const { password, generada } = passwordAdmin();
     db.prepare('INSERT INTO users (nombre, email, password_hash, rol) VALUES (?, ?, ?, ?)').run(
       config.adminName,
       config.adminEmail,
-      hashPassword(config.adminPassword),
+      hashPassword(password),
       'admin'
     );
-    avisos.push(
-      `Usuario administrador creado: ${config.adminEmail}` +
-        ' (usa la contraseña de ADMIN_PASSWORD o la inicial documentada; cámbiala al iniciar sesión).'
-    );
+    avisos.push(`Usuario administrador creado: ${config.adminEmail}.`);
+    if (generada) {
+      console.log(
+        `[seed] Contraseña inicial del administrador (se muestra una sola vez): ${password}`
+      );
+    } else {
+      avisos.push('Usa la contraseña definida en ADMIN_PASSWORD y cámbiala al iniciar sesión.');
+    }
   }
 
   const insertarSiVacia = (tabla, sql, filas) => {
