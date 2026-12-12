@@ -105,6 +105,19 @@ async function actualizarEnlaceCuenta() {
 
     enlace.textContent = `Mi cuenta · ${datos.user.nombre.split(' ')[0]}`;
     enlace.href = '/cuenta';
+
+    const ctaPrincipal = document.getElementById('cta-principal');
+    const ctaSecundario = document.getElementById('cta-secundario');
+    const navCta = document.getElementById('nav-cta');
+    if (ctaPrincipal) {
+      ctaPrincipal.textContent = 'Ir a mi cuenta';
+      ctaPrincipal.href = '/cuenta';
+    }
+    if (ctaSecundario) ctaSecundario.hidden = true;
+    if (navCta) {
+      navCta.textContent = 'Mi cuenta';
+      navCta.href = '/cuenta';
+    }
   } catch {
     // Si la API no responde, se deja el enlace de inicio de sesión.
   }
