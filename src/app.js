@@ -93,8 +93,11 @@ app.get('/menu.js', (req, res) => res.sendFile(path.join(config.root, 'menu.js')
 // Acceso público: iniciar sesión, crear cuenta y área personal.
 for (const [ruta, archivo] of [
   ['/login', 'login.html'],
+  ['/login.html', 'login.html'],
   ['/registro', 'registro.html'],
+  ['/registro.html', 'registro.html'],
   ['/cuenta', 'cuenta.html'],
+  ['/cuenta.html', 'cuenta.html'],
   ['/acceso.css', 'acceso.css'],
   ['/acceso.js', 'acceso.js'],
 ]) {

@@ -4,6 +4,9 @@
 
 const CATEGORIAS = ['autismo', 'intelectual', 'visual', 'auditiva', 'motriz', 'tdah'];
 
+// GitHub Pages solo sirve archivos estáticos: allí no existe la API del servidor.
+const esSitioEstatico = location.hostname.endsWith('github.io');
+
 let pausasActuales = [];
 
 const escapar = (valor) =>
@@ -79,6 +82,7 @@ function pintarRecursos(recursos) {
 async function cargarContenido() {
   // Solo se pide el contenido si la página tiene las secciones donde pintarlo.
   if (!document.getElementById('lista-pausas') && !document.querySelector('#p1 .estrategias')) return;
+  if (esSitioEstatico) return;
   try {
     const respuesta = await fetch('/api/public/contenido', {
       headers: { Accept: 'application/json' },
@@ -97,6 +101,7 @@ async function cargarContenido() {
 async function actualizarEnlaceCuenta() {
   const enlace = document.getElementById('enlace-cuenta');
   if (!enlace) return;
+  if (esSitioEstatico) return;
   try {
     const respuesta = await fetch('/api/auth/me', { headers: { Accept: 'application/json' } });
     if (!respuesta.ok) return;
@@ -104,19 +109,19 @@ async function actualizarEnlaceCuenta() {
     if (!datos.user) return;
 
     enlace.textContent = `Mi cuenta · ${datos.user.nombre.split(' ')[0]}`;
-    enlace.href = '/cuenta';
+    enlace.href = 'cuenta.html';
 
     const ctaPrincipal = document.getElementById('cta-principal');
     const ctaSecundario = document.getElementById('cta-secundario');
     const navCta = document.getElementById('nav-cta');
     if (ctaPrincipal) {
       ctaPrincipal.textContent = 'Ir a mi cuenta';
-      ctaPrincipal.href = '/cuenta';
+      ctaPrincipal.href = 'cuenta.html';
     }
     if (ctaSecundario) ctaSecundario.hidden = true;
     if (navCta) {
       navCta.textContent = 'Mi cuenta';
-      navCta.href = '/cuenta';
+      navCta.href = 'cuenta.html';
     }
   } catch {
     // Si la API no responde, se deja el enlace de inicio de sesión.
@@ -147,6 +152,14 @@ function prepararContacto() {
 
     if (!cuerpo.nombre || !cuerpo.email || !cuerpo.mensaje) {
       mostrarEstado('Completa todos los campos.', 'error');
+      return;
+    }
+
+    if (esSitioEstatico) {
+      mostrarEstado(
+        'El formulario de contacto necesita el servidor; esta copia en GitHub Pages es solo informativa.',
+        'error'
+      );
       return;
     }
 

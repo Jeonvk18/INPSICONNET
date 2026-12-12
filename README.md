@@ -426,6 +426,7 @@ NODE_ENV=production ADMIN_PASSWORD="una-clave-larga" npm start
 Recomendaciones:
 
 - Servir bajo **HTTPS**: en producción la cookie es `Secure` y no viaja por HTTP.
+- **GitHub Pages** solo sirve archivos estáticos: las páginas se abren con `login.html`, `registro.html`, etc., pero el inicio de sesión, el registro, el área personal y el panel necesitan el servidor Node desplegado (Render, Fly.io) o `npm start` en local.
 - Definir `ADMIN_PASSWORD` con una clave larga y única antes del primer arranque.
 - Definir `TRUST_PROXY=1` si hay nginx, Caddy u otro proxy inverso. Sin él, todas las peticiones parecen venir de la misma IP y los límites de intentos afectan a todos los usuarios a la vez.
 - Cambiar la contraseña inicial desde el panel.

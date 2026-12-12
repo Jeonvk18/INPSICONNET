@@ -2,6 +2,11 @@
 
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
 
+// GitHub Pages solo sirve archivos estáticos: allí no existe la API del servidor.
+const esSitioEstatico = location.hostname.endsWith('github.io');
+const avisoSinServidor =
+  'Esta copia en GitHub Pages es solo informativa. Para iniciar sesión o crear una cuenta necesitas el servidor de INPSICONNET (npm start o la URL del servidor desplegado).';
+
 async function api(ruta, { method = 'GET', body, csrf } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -60,11 +65,16 @@ function iniciarLogin() {
       return;
     }
 
+    if (esSitioEstatico) {
+      mostrarError(avisoSinServidor);
+      return;
+    }
+
     const boton = formulario.querySelector('button[type="submit"]');
     boton.disabled = true;
     try {
       const resultado = await api('/auth/login', { method: 'POST', body: { email, password } });
-      window.location.assign('/cuenta');
+      window.location.assign('cuenta.html');
     } catch (error) {
       mostrarError(error.message);
       boton.disabled = false;
@@ -95,11 +105,16 @@ function iniciarRegistro() {
       return;
     }
 
+    if (esSitioEstatico) {
+      mostrarError(avisoSinServidor);
+      return;
+    }
+
     const boton = formulario.querySelector('button[type="submit"]');
     boton.disabled = true;
     try {
       await api('/auth/registro', { method: 'POST', body: cuerpo });
-      window.location.assign('/cuenta');
+      window.location.assign('cuenta.html');
     } catch (error) {
       mostrarError(error.message);
       boton.disabled = false;
@@ -111,11 +126,17 @@ async function iniciarCuenta() {
   const contenido = $('#contenido-privado');
   if (!contenido) return;
 
+  if (esSitioEstatico) {
+    $('#cuenta-cargando').innerHTML =
+      '<div class="acceso-caja"><p>Esta copia en GitHub Pages es solo informativa. El área personal necesita el servidor de INPSICONNET.</p></div>';
+    return;
+  }
+
   let csrf = '';
   try {
     const datos = await api('/auth/me');
     if (!datos.user) {
-      window.location.replace('/login');
+      window.location.replace('login.html');
       return;
     }
 
@@ -129,7 +150,7 @@ async function iniciarCuenta() {
     contenido.hidden = false;
     document.dispatchEvent(new CustomEvent('cuenta:mostrada'));
   } catch {
-    window.location.replace('/login');
+    window.location.replace('login.html');
     return;
   }
 
@@ -166,7 +187,7 @@ async function iniciarCuenta() {
     } catch {
       // aunque falle en el servidor, se vuelve al inicio de sesión
     }
-    window.location.assign('/login');
+    window.location.assign('login.html');
   });
 }
 
