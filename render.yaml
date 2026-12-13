@@ -17,7 +17,7 @@ services:
         value: /data/inpsiconnet.db
       - key: ADMIN_EMAIL
         value: admin@inpsiconnet.org
-      - key: ADMIN_PASSWORD
+      - key: 0982159288AD
         sync: false
       - key: SESSION_TTL_HOURS
         value: "8"
