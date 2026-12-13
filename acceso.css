@@ -7,6 +7,10 @@
   place-items: start center;
 }
 
+.acceso[hidden] {
+  display: none;
+}
+
 .acceso-caja {
   width: min(560px, 92%);
   background: #fff;

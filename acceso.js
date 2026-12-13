@@ -3,7 +3,7 @@
 const $ = (selector, raiz = document) => raiz.querySelector(selector);
 
 // GitHub Pages solo sirve archivos estáticos: allí no existe la API del servidor.
-const esSitioEstatico = location.hostname.endsWith('github.io');
+const sinServidor = location.hostname.endsWith('github.io');
 const avisoSinServidor =
   'Esta copia en GitHub Pages es solo informativa. Para iniciar sesión o crear una cuenta necesitas el servidor de INPSICONNET (npm start o la URL del servidor desplegado).';
 
@@ -65,7 +65,7 @@ function iniciarLogin() {
       return;
     }
 
-    if (esSitioEstatico) {
+    if (sinServidor) {
       mostrarError(avisoSinServidor);
       return;
     }
@@ -105,7 +105,7 @@ function iniciarRegistro() {
       return;
     }
 
-    if (esSitioEstatico) {
+    if (sinServidor) {
       mostrarError(avisoSinServidor);
       return;
     }
@@ -126,7 +126,7 @@ async function iniciarCuenta() {
   const contenido = $('#contenido-privado');
   if (!contenido) return;
 
-  if (esSitioEstatico) {
+  if (sinServidor) {
     $('#cuenta-cargando').innerHTML =
       '<div class="acceso-caja"><p>Esta copia en GitHub Pages es solo informativa. El área personal necesita el servidor de INPSICONNET.</p></div>';
     return;
