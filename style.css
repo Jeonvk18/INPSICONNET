@@ -278,7 +278,17 @@ nav a:hover {
 #a1:checked~.m1,
 #a2:checked~.m2,
 #a3:checked~.m3,
-#a4:checked~.m4 {
+#a4:checked~.m4,
+#a5:checked~.m5,
+#a6:checked~.m6,
+#a7:checked~.m7,
+#a8:checked~.m8,
+#a9:checked~.m9,
+#a10:checked~.m10,
+#a11:checked~.m11,
+#a12:checked~.m12,
+#a13:checked~.m13,
+#a14:checked~.m14 {
   display: block
 }
 
