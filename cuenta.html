@@ -54,34 +54,20 @@
         <h2>¿Cómo llegas hoy?</h2>
         <p class="intro">Elige lo que más se parezca a tu momento. No hay respuestas correctas.</p>
         <div class="animo-grupo">
-          <input type="radio" name="animo" id="a1"><label for="a1">Tranquilo/a</label>
-          <input type="radio" name="animo" id="a2"><label for="a2">Cansado/a</label>
-          <input type="radio" name="animo" id="a3"><label for="a3">Abrumado/a</label>
-          <input type="radio" name="animo" id="a4"><label for="a4">Frustrado/a</label>
-          <input type="radio" name="animo" id="a5"><label for="a5">Sorpresa</label>
-          <input type="radio" name="animo" id="a6"><label for="a6">Culpa</label>
-          <input type="radio" name="animo" id="a7"><label for="a7">Asco</label>
-          <input type="radio" name="animo" id="a8"><label for="a8">Admiración</label>
-          <input type="radio" name="animo" id="a9"><label for="a9">Seguridad</label>
-          <input type="radio" name="animo" id="a10"><label for="a10">Ira</label>
-          <input type="radio" name="animo" id="a11"><label for="a11">Alegría</label>
-          <input type="radio" name="animo" id="a12"><label for="a12">Miedo</label>
-          <input type="radio" name="animo" id="a13"><label for="a13">Curiosidad</label>
-          <input type="radio" name="animo" id="a14"><label for="a14">Tristeza</label>
-          <div class="animo-msg m1"><h3>Aprovecha esa calma</h3><p>Es un buen momento para probar una estrategia nueva con tu grupo. Elige una sola y observa cómo responden los niños.</p></div>
-          <div class="animo-msg m2"><h3>El cansancio es información</h3><p>Acompañar requiere mucha energía. Haz una pausa de 5 minutos hoy, sin culpa, y reduce una tarea de tu lista.</p></div>
-          <div class="animo-msg m3"><h3>Una cosa a la vez</h3><p>Elige lo único que no puede esperar y deja el resto para después. Respira con el círculo de arriba durante un minuto.</p></div>
-          <div class="animo-msg m4"><h3>La frustración también cuenta</h3><p>No significa que lo estés haciendo mal. Cambia de entorno un momento, toma agua y, si puedes, habla con un colega de confianza.</p></div>
-          <div class="animo-msg m5"><h3>Cuando algo cambia de golpe</h3><p>Date un momento para procesarlo. Respira, nombra lo que pasó y decide después; no necesitas reaccionar de inmediato.</p></div>
-          <div class="animo-msg m6"><h3>No todo depende de ti</h3><p>Hacer lo que puedes ya es valioso. Si algo salió mal, corrige lo que esté a tu alcance y trátate con la misma paciencia que ofrecerías a otra persona.</p></div>
-          <div class="animo-msg m7"><h3>Algo te revolvió</h3><p>Puede ser una situación difícil o algo que te sobrepasó. Aléjate un momento, toma aire y busca un espacio donde te sientas a salvo.</p></div>
-          <div class="animo-msg m8"><h3>Déjate contagiar</h3><p>Notar lo bueno en otra persona también te fortalece. Cuéntale qué admiras; ese reconocimiento puede alegrarle el día y acercarte más.</p></div>
-          <div class="animo-msg m9"><h3>Confía en lo que sabes</h3><p>Tienes más herramientas de las que crees. Elige una acción concreta, hazla con calma y ajusta sobre la marcha.</p></div>
-          <div class="animo-msg m10"><h3>La rabia también avisa</h3><p>No la dirijas contra ti ni contra el niño. Sal un minuto, respira lento y vuelve cuando puedas responder en vez de reaccionar.</p></div>
-          <div class="animo-msg m11"><h3>Guarda este momento</h3><p>Disfrútalo sin culpa. Compártelo con alguien o anótalo: te servirá para recordar que también hay días ligeros.</p></div>
-          <div class="animo-msg m12"><h3>Una cosa a la vez</h3><p>Pregúntate qué está bajo tu control ahora mismo. Haz solo el siguiente paso pequeño y pide compañía si la necesitas.</p></div>
-          <div class="animo-msg m13"><h3>Esa pregunta vale</h3><p>Sigue explorando con calma: observa, pregunta y prueba sin exigirte respuestas inmediatas.</p></div>
-          <div class="animo-msg m14"><h3>Permítete sentirla</h3><p>No tienes que resolver todo hoy. Busca algo pequeño que te consuele: agua, música, una persona de confianza o una pausa de cinco minutos.</p></div>
+          <button type="button" class="animo-opcion" data-emocion="tranquilo" aria-haspopup="dialog">Tranquilo/a</button>
+          <button type="button" class="animo-opcion" data-emocion="cansado" aria-haspopup="dialog">Cansado/a</button>
+          <button type="button" class="animo-opcion" data-emocion="abrumado" aria-haspopup="dialog">Abrumado/a</button>
+          <button type="button" class="animo-opcion" data-emocion="frustrado" aria-haspopup="dialog">Frustrado/a</button>
+          <button type="button" class="animo-opcion" data-emocion="sorpresa" aria-haspopup="dialog">Sorprendido/a</button>
+          <button type="button" class="animo-opcion" data-emocion="culpa" aria-haspopup="dialog">Culpable</button>
+          <button type="button" class="animo-opcion" data-emocion="repulsion" aria-haspopup="dialog">Repulsión</button>
+          <button type="button" class="animo-opcion" data-emocion="admiracion" aria-haspopup="dialog">Admiración</button>
+          <button type="button" class="animo-opcion" data-emocion="seguridad" aria-haspopup="dialog">Seguro/a</button>
+          <button type="button" class="animo-opcion" data-emocion="ira" aria-haspopup="dialog">Enojado/a</button>
+          <button type="button" class="animo-opcion" data-emocion="alegria" aria-haspopup="dialog">Alegría</button>
+          <button type="button" class="animo-opcion" data-emocion="sueno" aria-haspopup="dialog">Soñoliento/a</button>
+          <button type="button" class="animo-opcion" data-emocion="curiosidad" aria-haspopup="dialog">Curioso/a</button>
+          <button type="button" class="animo-opcion" data-emocion="tristeza" aria-haspopup="dialog">Tristeza</button>
         </div>
       </div>
     </section>
@@ -201,6 +187,29 @@
 
   </div>
 </main>
+
+<dialog id="juego-dialogo" class="juego" aria-labelledby="juego-titulo">
+  <div class="juego-interior">
+    <header class="juego-cabecera">
+      <div>
+        <p class="juego-eyebrow" id="juego-emocion"></p>
+        <h2 id="juego-titulo">Un momento para ti</h2>
+      </div>
+      <button type="button" class="juego-salir" id="juego-salir">Salir</button>
+    </header>
+    <p class="juego-instruccion" id="juego-instruccion"></p>
+    <div class="juego-escena" id="juego-escena"></div>
+    <p class="juego-estado" id="juego-estado" role="status" aria-live="polite"></p>
+    <div class="juego-final" id="juego-final" hidden>
+      <p class="juego-mensaje" id="juego-mensaje"></p>
+      <p class="juego-apoyo" id="juego-apoyo" hidden></p>
+      <div class="juego-acciones">
+        <button type="button" class="boton" id="juego-repetir">Jugar de nuevo</button>
+        <button type="button" class="boton claro" id="juego-volver">Volver</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <footer>
   <div class="contenedor">
