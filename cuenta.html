@@ -54,20 +54,14 @@
         <h2>¿Cómo llegas hoy?</h2>
         <p class="intro">Elige lo que más se parezca a tu momento. No hay respuestas correctas.</p>
         <div class="animo-grupo">
-          <button type="button" class="animo-opcion" data-emocion="tranquilo" aria-haspopup="dialog">Tranquilo/a</button>
-          <button type="button" class="animo-opcion" data-emocion="cansado" aria-haspopup="dialog">Cansado/a</button>
-          <button type="button" class="animo-opcion" data-emocion="abrumado" aria-haspopup="dialog">Abrumado/a</button>
-          <button type="button" class="animo-opcion" data-emocion="frustrado" aria-haspopup="dialog">Frustrado/a</button>
-          <button type="button" class="animo-opcion" data-emocion="sorpresa" aria-haspopup="dialog">Sorprendido/a</button>
-          <button type="button" class="animo-opcion" data-emocion="culpa" aria-haspopup="dialog">Culpable</button>
-          <button type="button" class="animo-opcion" data-emocion="repulsion" aria-haspopup="dialog">Repulsión</button>
-          <button type="button" class="animo-opcion" data-emocion="admiracion" aria-haspopup="dialog">Admiración</button>
-          <button type="button" class="animo-opcion" data-emocion="seguridad" aria-haspopup="dialog">Seguro/a</button>
-          <button type="button" class="animo-opcion" data-emocion="ira" aria-haspopup="dialog">Enojado/a</button>
-          <button type="button" class="animo-opcion" data-emocion="alegria" aria-haspopup="dialog">Alegría</button>
-          <button type="button" class="animo-opcion" data-emocion="sueno" aria-haspopup="dialog">Soñoliento/a</button>
-          <button type="button" class="animo-opcion" data-emocion="curiosidad" aria-haspopup="dialog">Curioso/a</button>
-          <button type="button" class="animo-opcion" data-emocion="tristeza" aria-haspopup="dialog">Tristeza</button>
+          <input type="radio" name="animo" id="a1"><label for="a1">Tranquilo/a</label>
+          <input type="radio" name="animo" id="a2"><label for="a2">Cansado/a</label>
+          <input type="radio" name="animo" id="a3"><label for="a3">Abrumado/a</label>
+          <input type="radio" name="animo" id="a4"><label for="a4">Frustrado/a</label>
+          <div class="animo-msg m1"><h3>Aprovecha esa calma</h3><p>Es un buen momento para probar una estrategia nueva con tu grupo. Elige una sola y observa cómo responden los niños.</p></div>
+          <div class="animo-msg m2"><h3>El cansancio es información</h3><p>Acompañar requiere mucha energía. Haz una pausa de 5 minutos hoy, sin culpa, y reduce una tarea de tu lista.</p></div>
+          <div class="animo-msg m3"><h3>Una cosa a la vez</h3><p>Elige lo único que no puede esperar y deja el resto para después. Respira con el círculo de arriba durante un minuto.</p></div>
+          <div class="animo-msg m4"><h3>La frustración también cuenta</h3><p>No significa que lo estés haciendo mal. Cambia de entorno un momento, toma agua y, si puedes, habla con un colega de confianza.</p></div>
         </div>
       </div>
     </section>
@@ -187,29 +181,6 @@
 
   </div>
 </main>
-
-<dialog id="juego-dialogo" class="juego" aria-labelledby="juego-titulo">
-  <div class="juego-interior">
-    <header class="juego-cabecera">
-      <div>
-        <p class="juego-eyebrow" id="juego-emocion"></p>
-        <h2 id="juego-titulo">Un momento para ti</h2>
-      </div>
-      <button type="button" class="juego-salir" id="juego-salir">Salir</button>
-    </header>
-    <p class="juego-instruccion" id="juego-instruccion"></p>
-    <div class="juego-escena" id="juego-escena"></div>
-    <p class="juego-estado" id="juego-estado" role="status" aria-live="polite"></p>
-    <div class="juego-final" id="juego-final" hidden>
-      <p class="juego-mensaje" id="juego-mensaje"></p>
-      <p class="juego-apoyo" id="juego-apoyo" hidden></p>
-      <div class="juego-acciones">
-        <button type="button" class="boton" id="juego-repetir">Jugar de nuevo</button>
-        <button type="button" class="boton claro" id="juego-volver">Volver</button>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <footer>
   <div class="contenedor">
