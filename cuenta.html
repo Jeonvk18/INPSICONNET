@@ -7,6 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="acceso.css">
+<link rel="stylesheet" href="juegos.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
@@ -54,20 +55,20 @@
         <h2>¿Cómo llegas hoy?</h2>
         <p class="intro">Elige lo que más se parezca a tu momento. No hay respuestas correctas.</p>
         <div class="animo-grupo">
-          <input type="radio" name="animo" id="a1"><label for="a1">Tranquilo/a</label>
-          <input type="radio" name="animo" id="a2"><label for="a2">Cansado/a</label>
-          <input type="radio" name="animo" id="a3"><label for="a3">Abrumado/a</label>
-          <input type="radio" name="animo" id="a4"><label for="a4">Frustrado/a</label>
-          <input type="radio" name="animo" id="a5"><label for="a5">Sorpresa</label>
-          <input type="radio" name="animo" id="a6"><label for="a6">Culpa</label>
-          <input type="radio" name="animo" id="a7"><label for="a7">Asco</label>
-          <input type="radio" name="animo" id="a8"><label for="a8">Admiración</label>
-          <input type="radio" name="animo" id="a9"><label for="a9">Seguridad</label>
-          <input type="radio" name="animo" id="a10"><label for="a10">Ira</label>
-          <input type="radio" name="animo" id="a11"><label for="a11">Alegría</label>
-          <input type="radio" name="animo" id="a12"><label for="a12">Miedo</label>
-          <input type="radio" name="animo" id="a13"><label for="a13">Curiosidad</label>
-          <input type="radio" name="animo" id="a14"><label for="a14">Tristeza</label>
+          <input type="radio" name="animo" id="a1" data-emocion="tranquilo"><label for="a1">Tranquilo/a</label>
+          <input type="radio" name="animo" id="a2" data-emocion="cansado"><label for="a2">Cansado/a</label>
+          <input type="radio" name="animo" id="a3" data-emocion="abrumado"><label for="a3">Abrumado/a</label>
+          <input type="radio" name="animo" id="a4" data-emocion="frustrado"><label for="a4">Frustrado/a</label>
+          <input type="radio" name="animo" id="a5" data-emocion="sorpresa"><label for="a5">Sorpresa</label>
+          <input type="radio" name="animo" id="a6" data-emocion="culpa"><label for="a6">Culpa</label>
+          <input type="radio" name="animo" id="a7" data-emocion="asco"><label for="a7">Asco</label>
+          <input type="radio" name="animo" id="a8" data-emocion="admiracion"><label for="a8">Admiración</label>
+          <input type="radio" name="animo" id="a9" data-emocion="seguridad"><label for="a9">Seguridad</label>
+          <input type="radio" name="animo" id="a10" data-emocion="ira"><label for="a10">Ira</label>
+          <input type="radio" name="animo" id="a11" data-emocion="alegria"><label for="a11">Alegría</label>
+          <input type="radio" name="animo" id="a12" data-emocion="miedo"><label for="a12">Miedo</label>
+          <input type="radio" name="animo" id="a13" data-emocion="curiosidad"><label for="a13">Curiosidad</label>
+          <input type="radio" name="animo" id="a14" data-emocion="tristeza"><label for="a14">Tristeza</label>
           <div class="animo-msg m1"><h3>Aprovecha esa calma</h3><p>Es un buen momento para probar una estrategia nueva con tu grupo. Elige una sola y observa cómo responden los niños.</p></div>
           <div class="animo-msg m2"><h3>El cansancio es información</h3><p>Acompañar requiere mucha energía. Haz una pausa de 5 minutos hoy, sin culpa, y reduce una tarea de tu lista.</p></div>
           <div class="animo-msg m3"><h3>Una cosa a la vez</h3><p>Elige lo único que no puede esperar y deja el resto para después. Respira con el círculo de arriba durante un minuto.</p></div>
@@ -83,6 +84,26 @@
           <div class="animo-msg m13"><h3>Esa pregunta vale</h3><p>Sigue explorando con calma: observa, pregunta y prueba sin exigirte respuestas inmediatas.</p></div>
           <div class="animo-msg m14"><h3>Permítete sentirla</h3><p>No tienes que resolver todo hoy. Busca algo pequeño que te consuele: agua, música, una persona de confianza o una pausa de cinco minutos.</p></div>
         </div>
+
+        <dialog id="juego-emocion" class="juego" aria-labelledby="juego-titulo">
+          <div class="juego-interior">
+            <div class="juego-cabecera">
+              <p class="juego-etiqueta" id="juego-etiqueta">Un momento para ti</p>
+              <button id="juego-salir" class="juego-salir" type="button">Salir <span aria-hidden="true">✕</span></button>
+            </div>
+            <h2 id="juego-titulo">Juego</h2>
+            <p id="juego-guia" class="juego-guia"></p>
+            <div id="juego-escena" class="juego-escena"></div>
+            <div id="juego-final" class="juego-final" tabindex="-1" hidden>
+              <p id="juego-mensaje"></p>
+              <p id="juego-apoyo" class="juego-apoyo" hidden></p>
+              <div class="juego-acciones">
+                <button id="juego-otra-vez" class="boton" type="button">Jugar de nuevo</button>
+                <button id="juego-volver" class="boton claro" type="button">Volver</button>
+              </div>
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
 
@@ -236,5 +257,6 @@
 <script src="animaciones.js" defer></script>
 <script src="acceso.js" defer></script>
 <script src="app.js" defer></script>
+<script src="juegos.js" defer></script>
 </body>
 </html>
