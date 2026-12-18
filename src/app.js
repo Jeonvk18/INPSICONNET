@@ -100,6 +100,8 @@ for (const [ruta, archivo] of [
   ['/cuenta.html', 'cuenta.html'],
   ['/acceso.css', 'acceso.css'],
   ['/acceso.js', 'acceso.js'],
+  ['/juegos.css', 'juegos.css'],
+  ['/juegos.js', 'juegos.js'],
 ]) {
   app.get(ruta, (req, res) => res.sendFile(path.join(config.root, archivo)));
 }
