@@ -13,11 +13,13 @@
 
 .acceso-caja {
   width: min(560px, 92%);
+  max-width: 100%;
   background: #fff;
   border: 1px solid var(--azul-suave);
   border-radius: var(--radio);
   box-shadow: 0 14px 40px rgba(46, 74, 98, .10);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  overflow-wrap: break-word;
 }
 
 .acceso-eyebrow {
@@ -57,12 +59,14 @@
 
 .form-acceso input {
   width: 100%;
+  min-height: var(--toque, 44px);
   padding: .75rem .9rem;
   border: 2px solid var(--azul-suave);
   border-radius: 12px;
   background: var(--azul-fondo);
   color: var(--texto);
   font: inherit;
+  font-size: max(16px, 1rem);
   font-weight: 400;
 }
 
@@ -119,6 +123,7 @@
 
 .chip-rol {
   display: inline-block;
+  max-width: 100%;
   margin-top: .35rem;
   padding: .15rem .7rem;
   border-radius: 999px;
@@ -128,6 +133,7 @@
   font-size: .78rem;
   text-transform: uppercase;
   letter-spacing: .06em;
+  overflow-wrap: anywhere;
 }
 
 .cuenta-acciones {
@@ -138,6 +144,7 @@
 }
 
 .boton-salir {
+  min-height: var(--toque, 44px);
   background: var(--cafe-tinta);
   color: #fff;
   border: none;
@@ -193,5 +200,210 @@
   .alerta {
     font-size: .92rem;
     overflow-wrap: anywhere
+  }
+}
+
+/* Teléfonos pequeños */
+@media (max-width: 380px) {
+  .acceso {
+    padding: 1rem 0 2.5rem
+  }
+
+  .acceso-caja {
+    width: 96%;
+    padding: 1rem;
+    border-radius: 14px
+  }
+
+  .acceso-caja h1 {
+    font-size: 1.4rem
+  }
+
+  .form-acceso .boton,
+  .cuenta-acciones .boton {
+    min-height: var(--toque, 44px)
+  }
+}
+
+/* ------------------------- Animaciones de acceso ------------------------- */
+
+@keyframes accesoEntra {
+  from {
+    opacity: 0;
+    transform: translateY(14px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes alertaEntra {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(.98)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes alertaAviso {
+
+  0%,
+  100% {
+    translate: 0 0
+  }
+
+  25% {
+    translate: -4px 0
+  }
+
+  55% {
+    translate: 3px 0
+  }
+
+  80% {
+    translate: -2px 0
+  }
+}
+
+/* Entrada escalonada de la tarjeta de acceso */
+@media (prefers-reduced-motion: no-preference) {
+
+  .acceso-eyebrow,
+  .acceso-caja h1,
+  .acceso-caja .intro,
+  .form-acceso label,
+  .form-acceso .acceso-nota,
+  .form-acceso .boton,
+  .acceso-pie {
+    animation: accesoEntra .5s cubic-bezier(.2, .8, .3, 1) both
+  }
+
+  .acceso-eyebrow {
+    animation-delay: .05s
+  }
+
+  .acceso-caja h1 {
+    animation-delay: .1s
+  }
+
+  .acceso-caja .intro {
+    animation-delay: .16s
+  }
+
+  .form-acceso label:nth-of-type(1) {
+    animation-delay: .22s
+  }
+
+  .form-acceso label:nth-of-type(2) {
+    animation-delay: .28s
+  }
+
+  .form-acceso label:nth-of-type(3) {
+    animation-delay: .34s
+  }
+
+  .form-acceso label:nth-of-type(4) {
+    animation-delay: .4s
+  }
+
+  .form-acceso .acceso-nota {
+    animation-delay: .46s
+  }
+
+  .form-acceso .boton {
+    animation-delay: .52s
+  }
+
+  .acceso-pie {
+    animation-delay: .6s
+  }
+}
+
+/* Avisos: aparecen y los errores avisan con un movimiento breve */
+.alerta:not([hidden]) {
+  animation: alertaEntra .3s ease both
+}
+
+.alerta:not([hidden]):not(.alerta-exito) {
+  animation: alertaEntra .25s ease both, alertaAviso .4s .25s ease
+}
+
+/* Campos: respuesta suave al pasar y al enfocar */
+.form-acceso label {
+  transition: color .18s ease
+}
+
+.form-acceso label:focus-within {
+  color: var(--cafe-tinta)
+}
+
+.form-acceso input {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease
+}
+
+.form-acceso input:hover {
+  border-color: var(--azul-medio)
+}
+
+/* Botones: elevación al pasar, hundido al pulsar y giro al enviar */
+.form-acceso .boton,
+.cuenta-acciones .boton {
+  transition: background-color .18s ease, transform .12s ease, box-shadow .18s ease
+}
+
+.form-acceso .boton:hover,
+.cuenta-acciones .boton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(91, 67, 51, .22)
+}
+
+.form-acceso .boton:active,
+.cuenta-acciones .boton:active {
+  transform: translateY(1px) scale(.99);
+  box-shadow: none
+}
+
+.form-acceso .boton:disabled {
+  transform: none;
+  box-shadow: none
+}
+
+/* Enlaces del acceso */
+.acceso-caja a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color .15s ease
+}
+
+.acceso-caja a:hover {
+  color: var(--cafe-tinta)
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .acceso-eyebrow,
+  .acceso-caja h1,
+  .acceso-caja .intro,
+  .form-acceso label,
+  .form-acceso .acceso-nota,
+  .form-acceso .boton,
+  .acceso-pie,
+  .alerta:not([hidden]),
+  .alerta:not([hidden]):not(.alerta-exito) {
+    animation: none
+  }
+
+  .form-acceso label,
+  .form-acceso input,
+  .form-acceso .boton,
+  .cuenta-acciones .boton,
+  .acceso-caja a {
+    transition: none
   }
 }

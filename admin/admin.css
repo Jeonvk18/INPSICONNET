@@ -24,14 +24,38 @@
 
 * { box-sizing: border-box; margin: 0; }
 
-html { scroll-behavior: smooth; }
+/* El reset no debe romper el centrado nativo de los diálogos */
+dialog { margin: auto; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   font-family: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
+  font-size: clamp(.95rem, .92rem + .2vw, 1rem);
   line-height: 1.6;
   color: var(--texto);
   background: var(--azul-fondo);
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
 }
 
 [hidden] { display: none !important; }
@@ -119,12 +143,14 @@ button, input, select, textarea { font: inherit; }
 .campo select,
 .campo textarea {
   width: 100%;
+  min-height: 44px;
   padding: .7rem .9rem;
   border: 2px solid var(--azul-suave);
   border-radius: 12px;
   background: var(--blanco);
   color: var(--texto);
   font-weight: 400;
+  font-size: max(16px, .95rem);
 }
 
 .campo input:focus,
@@ -167,6 +193,7 @@ button, input, select, textarea { font: inherit; }
 
 .login {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
 }
@@ -245,8 +272,9 @@ button, input, select, textarea { font: inherit; }
 
 .app {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: var(--lateral) 1fr;
+  grid-template-columns: var(--lateral) minmax(0, 1fr);
 }
 
 .sidebar {
@@ -255,9 +283,13 @@ button, input, select, textarea { font: inherit; }
   display: flex;
   flex-direction: column;
   padding: 1.4rem 1rem;
+  padding-bottom: calc(1.4rem + env(safe-area-inset-bottom));
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 30;
 }
 
@@ -273,6 +305,9 @@ button, input, select, textarea { font: inherit; }
 .sidebar nav { display: grid; gap: .2rem; }
 
 .sidebar nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: #DCE9F2;
   text-decoration: none;
   padding: .62rem .9rem;
@@ -339,10 +374,15 @@ button, input, select, textarea { font: inherit; }
 
 .btn-menu {
   display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--azul-suave);
   background: var(--blanco);
   border-radius: 10px;
-  padding: .35rem .6rem;
+  padding: 0;
   font-size: 1.1rem;
   cursor: pointer;
   color: var(--azul-tinta);
@@ -374,7 +414,7 @@ button, input, select, textarea { font: inherit; }
 
 .rejilla-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 1rem;
   margin-bottom: 1.6rem;
 }
@@ -418,7 +458,11 @@ button, input, select, textarea { font: inherit; }
 
 /* --------------------------------- Tablas --------------------------------- */
 
-.tabla-scroll { overflow-x: auto; }
+.tabla-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 
 .tabla { width: 100%; border-collapse: collapse; min-width: 640px; }
 
@@ -462,6 +506,7 @@ button, input, select, textarea { font: inherit; }
 .filtros { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.1rem; }
 
 .filtro {
+  min-height: 40px;
   border: 2px solid var(--azul-suave);
   background: var(--blanco);
   color: var(--azul-tinta);
@@ -504,13 +549,20 @@ button, input, select, textarea { font: inherit; }
   border-radius: 22px;
   padding: 0;
   width: min(560px, 92vw);
+  max-width: calc(100vw - 1rem);
   max-height: 90vh;
+  max-height: 90dvh;
   box-shadow: var(--sombra);
   color: var(--texto);
 }
 .dialogo::backdrop { background: rgba(43, 58, 71, .5); }
 
-.dialogo form { display: flex; flex-direction: column; max-height: 90vh; }
+.dialogo form {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 90dvh;
+}
 
 .dialogo-cabecera {
   display: flex;
@@ -536,8 +588,8 @@ button, input, select, textarea { font: inherit; }
 
 .toasts {
   position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
+  right: max(1.1rem, env(safe-area-inset-right));
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
   z-index: 100;
   display: grid;
   gap: .6rem;
@@ -590,7 +642,7 @@ button, input, select, textarea { font: inherit; }
 
   .app.menu-abierto .sidebar { transform: none; }
 
-  .btn-menu { display: inline-block; }
+  .btn-menu { display: inline-flex; }
 
   .topbar h1 { font-size: 1.1rem; }
   .usuario-nombre { display: none; }
@@ -708,7 +760,7 @@ button, input, select, textarea { font: inherit; }
   .sidebar nav a { padding: .75rem .9rem; }
   .topbar { padding: .6rem .75rem; }
   .topbar h1 { max-width: 45vw; }
-  .btn-menu { padding: .3rem .55rem; }
+  .btn-menu { padding: 0; }
   .main { padding: .9rem; }
   .cabecera-vista h2 { font-size: 1.25rem; }
   .rejilla-stats { gap: .7rem; }
@@ -722,4 +774,86 @@ button, input, select, textarea { font: inherit; }
   .tabla { min-width: 520px; }
   .mensaje { padding: .85rem 1rem; }
   .mensaje-fecha { margin-left: 0; width: 100%; }
+}
+
+/* --------------------------- Ajustes para teléfonos --------------------------- */
+
+@media (pointer: coarse) {
+  .boton,
+  .boton-pequeno,
+  .filtro,
+  .btn-cerrar {
+    min-height: 44px;
+  }
+
+  .btn-cerrar {
+    min-width: 44px;
+  }
+
+  .acciones-tabla .boton,
+  .mensaje-acciones .boton,
+  .dialogo-pie .boton {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    gap: .35rem;
+    padding: .5rem .6rem;
+  }
+
+  .topbar h1 {
+    max-width: 38vw;
+    font-size: .92rem;
+  }
+
+  .usuario .boton {
+    padding: .5rem .7rem;
+    font-size: .85rem;
+  }
+
+  .main {
+    padding: .7rem;
+  }
+
+  .cabecera-vista h2 {
+    font-size: 1.15rem;
+  }
+
+  .stat {
+    padding: .8rem .85rem;
+  }
+
+  .mensaje {
+    padding: .75rem .85rem;
+  }
+
+  .dialogo-cabecera,
+  .dialogo-cuerpo,
+  .dialogo-pie {
+    padding-left: .8rem;
+    padding-right: .8rem;
+  }
+
+  .toasts {
+    right: .6rem;
+    width: calc(100vw - 1.2rem);
+  }
+}
+
+/* Teléfono en horizontal: poco alto y mucho ancho */
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-marca .respira-mini {
+    display: none;
+  }
+
+  .login-lado {
+    padding-block: 1.5rem;
+  }
+
+  .dialogo,
+  .dialogo form {
+    max-height: 96dvh;
+  }
 }

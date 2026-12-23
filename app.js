@@ -138,6 +138,9 @@ function prepararContacto() {
   const mostrarEstado = (texto, tipo) => {
     estado.textContent = texto;
     estado.className = `form-estado form-estado-${tipo}`;
+    // Reinicia la animación de entrada aunque el aviso ya estuviera visible.
+    estado.hidden = true;
+    void estado.offsetWidth;
     estado.hidden = false;
   };
 

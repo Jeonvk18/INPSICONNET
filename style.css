@@ -9,6 +9,7 @@
   --cafe-tinta: #5B4333;
   --texto: #2B3A47;
   --radio: 20px;
+  --toque: 44px;
 }
 
 * {
@@ -16,16 +17,68 @@
   margin: 0
 }
 
+/* El reset no debe romper el centrado nativo de los diálogos */
+dialog {
+  margin: auto
+}
+
 html {
-  scroll-behavior: smooth
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%
 }
 
 body {
   font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
   line-height: 1.65;
   color: var(--texto);
-  background: var(--azul-fondo)
+  background: var(--azul-fondo);
+  overflow-x: clip
+}
+
+/* Multimedia fluida: nada se sale de su contenedor */
+img,
+picture,
+video,
+canvas,
+iframe {
+  display: block;
+  max-width: 100%;
+  height: auto
+}
+
+svg {
+  max-width: 100%
+}
+
+/* Controles pensados para el dedo */
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  max-width: 100%
+}
+
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+blockquote,
+dd {
+  overflow-wrap: break-word
 }
 
 h1,
@@ -34,7 +87,8 @@ h3 {
   font-family: Lexend, system-ui, sans-serif;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--azul-tinta)
+  color: var(--azul-tinta);
+  text-wrap: balance
 }
 
 a {
@@ -48,27 +102,27 @@ a {
 
 .contenedor {
   width: min(1080px, 92%);
+  max-width: 100%;
   margin-inline: auto
 }
 
 section {
-  padding: 4.5rem 0
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0
 }
 
 section h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.2rem);
   margin-bottom: .75rem
 }
 
 .intro {
-  max-width: 60ch;
+  max-width: 65ch;
   margin-bottom: 2rem
 }
 
 /* Encabezado */
 header {
-  background: #fff;
-  border-bottom: 2px solid var(--azul-suave)
+  background: #fff
 }
 
 header .contenedor {
@@ -76,16 +130,29 @@ header .contenedor {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0
+  gap: .5rem 1rem;
+  padding: clamp(.7rem, 2vw, 1rem) 0
+}
+
+header .contenedor > * {
+  min-width: 0
 }
 
 .marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: Lexend, sans-serif;
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.15rem);
+  line-height: 1.1;
   color: var(--azul-tinta);
-  text-decoration: none
+  text-decoration: none;
+  white-space: nowrap
+}
+
+nav {
+  max-width: 100%
 }
 
 nav ul {
@@ -97,7 +164,8 @@ nav ul {
 }
 
 nav a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   padding: .5rem .9rem;
   border-radius: 999px;
   text-decoration: none;
@@ -111,34 +179,45 @@ nav a:hover {
 /* Portada con respiración guiada */
 .portada {
   background: linear-gradient(180deg, var(--azul-suave), var(--azul-fondo));
-  padding: 4rem 0 5rem
+  padding: clamp(2.5rem, 7vw, 4rem) 0 clamp(3rem, 8vw, 5rem)
 }
 
 .portada .contenedor {
   display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1.5rem, 5vw, 3rem);
   align-items: center
 }
 
+.portada .contenedor > * {
+  min-width: 0
+}
+
 .portada h1 {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.8rem, 1.15rem + 4vw, 3.2rem);
   margin-bottom: 1rem
 }
 
 .portada p {
-  max-width: 48ch;
+  max-width: 52ch;
   margin-bottom: 1.5rem
 }
 
 .boton {
-  display: inline-block;
-  padding: .85rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: var(--toque);
+  padding: .8rem 1.5rem;
   border-radius: 999px;
   background: var(--cafe-tinta);
   color: #fff;
   text-decoration: none;
-  font-weight: 700
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: background .15s ease, transform .15s ease
 }
 
 .boton:hover {
@@ -159,7 +238,7 @@ nav a:hover {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  max-width: 340px;
+  max-width: min(340px, 100%);
   margin-inline: auto;
   width: 100%
 }
@@ -240,11 +319,16 @@ nav a:hover {
 
 .animo-grupo label {
   cursor: pointer;
-  padding: .7rem 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  padding: .6rem 1.3rem;
   border-radius: 999px;
   background: #fff;
   border: 2px solid var(--cafe-suave);
-  color: var(--cafe-tinta)
+  color: var(--cafe-tinta);
+  text-align: center
 }
 
 .animo-grupo label:hover {
@@ -289,7 +373,8 @@ nav a:hover {
 #a12:checked~.m12,
 #a13:checked~.m13,
 #a14:checked~.m14 {
-  display: block
+  display: block;
+  animation: mensajeEntra .35s ease both
 }
 
 /* Estrategias por tipo de discapacidad (pestañas con CSS) */
@@ -307,11 +392,16 @@ nav a:hover {
 
 .tablist label {
   cursor: pointer;
-  padding: .65rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  padding: .6rem 1.2rem;
   border-radius: 999px;
   background: var(--azul-suave);
   color: var(--azul-tinta);
-  font-weight: 700
+  font-weight: 700;
+  text-align: center
 }
 
 .tablist label:hover {
@@ -325,7 +415,8 @@ nav a:hover {
 #t5:checked~.tablist [for=t5],
 #t6:checked~.tablist [for=t6] {
   background: var(--azul-tinta);
-  color: #fff
+  color: #fff;
+  animation: chipElegido .35s ease
 }
 
 #t1:focus-visible~.tablist [for=t1],
@@ -348,12 +439,13 @@ nav a:hover {
 #t4:checked~.paneles #p4,
 #t5:checked~.paneles #p5,
 #t6:checked~.paneles #p6 {
-  display: block
+  display: block;
+  animation: panelEntra .35s ease both
 }
 
 .estrategias {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 1.25rem
 }
 
@@ -389,7 +481,7 @@ nav a:hover {
 
 .pausas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 1.25rem;
   list-style: none;
   padding: 0
@@ -420,7 +512,7 @@ nav a:hover {
 /* Recursos y pie */
 .recursos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.25rem
 }
 
@@ -448,7 +540,7 @@ nav a:hover {
 footer {
   background: var(--cafe-tinta);
   color: var(--cafe-fondo);
-  padding: 2rem 0;
+  padding: clamp(1.5rem, 4vw, 2rem) 0 calc(clamp(1.5rem, 4vw, 2rem) + env(safe-area-inset-bottom));
   text-align: center
 }
 
@@ -479,14 +571,14 @@ footer {
   max-width: 720px;
   background: #fff;
   border-radius: var(--radio);
-  padding: 1.75rem;
+  padding: clamp(1.15rem, 4vw, 1.75rem);
   display: grid;
   gap: 1.1rem
 }
 
 .form-fila {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1rem
 }
 
@@ -500,13 +592,19 @@ footer {
 .form-contacto input,
 .form-contacto textarea {
   width: 100%;
+  min-height: var(--toque);
   padding: .75rem .9rem;
   border: 2px solid var(--azul-suave);
   border-radius: 12px;
   background: var(--azul-fondo);
   color: var(--texto);
   font: inherit;
+  font-size: max(16px, 1rem);
   font-weight: 400
+}
+
+.form-contacto textarea {
+  min-height: 120px
 }
 
 .form-contacto input:focus,
@@ -633,7 +731,7 @@ footer a {
 
 .publico {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.25rem
 }
 
@@ -662,7 +760,7 @@ footer a {
 
 .funciones {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.25rem
 }
 
@@ -698,7 +796,7 @@ footer a {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 1.25rem;
   counter-reset: paso
 }
@@ -800,7 +898,7 @@ footer a {
 .revelar {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity .55s ease, transform .55s ease
+  transition: opacity .55s ease, transform .55s ease, box-shadow .2s ease
 }
 
 .revelar.visible {
@@ -914,19 +1012,13 @@ footer a {
   }
 
   nav ul {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: .15rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch
-  }
-
-  nav ul::-webkit-scrollbar {
-    display: none
+    flex-wrap: wrap;
+    gap: .15rem
   }
 
   nav a {
-    white-space: nowrap
+    padding: .45rem .65rem;
+    font-size: .95rem
   }
 
   .marca {
@@ -1030,10 +1122,12 @@ footer a {
 .pausa-iniciar {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .4rem;
+  min-height: var(--toque);
   border: none;
   border-radius: 999px;
-  padding: .45rem .9rem;
+  padding: .45rem 1rem;
   background: var(--azul-tinta);
   color: #fff;
   font: inherit;
@@ -1061,6 +1155,9 @@ footer a {
   border-radius: 28px;
   padding: 0;
   width: min(430px, 92vw);
+  max-width: calc(100vw - 1rem);
+  max-height: 92vh;
+  max-height: 92dvh;
   background: linear-gradient(180deg, #fff, var(--azul-fondo));
   box-shadow: 0 24px 80px rgba(46, 74, 98, .3);
   color: var(--texto)
@@ -1080,7 +1177,11 @@ footer a {
 }
 
 .reloj-interior {
-  padding: 1.6rem;
+  padding: clamp(1.1rem, 4vw, 1.6rem);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   text-align: center
 }
 
@@ -1099,7 +1200,7 @@ footer a {
 
 .reloj-circulo {
   position: relative;
-  width: min(260px, 70vw);
+  width: min(260px, 70vw, 58vh);
   aspect-ratio: 1;
   margin: 0 auto 1.2rem;
   display: grid;
@@ -1225,6 +1326,7 @@ footer a {
 
 .menu-boton {
   display: none;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -1268,7 +1370,7 @@ footer a {
 }
 
 @media (max-width: 760px) {
-  .menu-js header .contenedor {
+  header.menu-js .contenedor {
     flex-wrap: wrap;
     align-items: center
   }
@@ -1285,6 +1387,10 @@ footer a {
 
   .menu-js.menu-abierto nav {
     display: block;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding-top: .35rem;
     animation: menuDesplegar .25s ease both
   }
@@ -1314,7 +1420,7 @@ footer a {
 }
 
 @media (max-width: 480px) {
-  .menu-js header .contenedor {
+  header.menu-js .contenedor {
     flex-direction: row;
     align-items: center
   }
@@ -1344,5 +1450,242 @@ footer a {
 
   .menu-icono span {
     transition: none
+  }
+}
+
+/* ------------------------- Ajustes finos de adaptación ------------------------- */
+
+/* Tabletas y móviles grandes: la portada pasa a una columna antes */
+@media (max-width: 900px) {
+  .portada .contenedor {
+    grid-template-columns: 1fr
+  }
+
+  .respira {
+    max-width: 300px
+  }
+}
+
+/* Pantallas táctiles: objetivos de al menos 44px */
+@media (pointer: coarse) {
+  nav a,
+  .boton,
+  .pausa-iniciar,
+  .animo-grupo label,
+  .tablist label,
+  .juego-salir,
+  .form-acciones .boton {
+    min-height: var(--toque)
+  }
+
+  nav a {
+    padding-block: .65rem
+  }
+}
+
+/* Enlaces y textos largos sin desbordes */
+.recursos article a,
+.paraTi,
+.aviso,
+.alerta,
+.acceso-pie {
+  overflow-wrap: anywhere
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+  .marca {
+    font-size: 1rem
+  }
+
+  nav a {
+    padding: .4rem .5rem;
+    font-size: .9rem
+  }
+
+  .portada h1 {
+    font-size: 1.6rem
+  }
+
+  .portada .respira {
+    max-width: 210px
+  }
+
+  .animo-grupo label,
+  .tablist label {
+    font-size: .9rem
+  }
+
+  .reloj-controles .boton {
+    width: 100%
+  }
+}
+
+/* Alturas cortas (móvil en horizontal) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .portada {
+    padding-block: 2rem
+  }
+
+  .respira {
+    max-width: 180px
+  }
+
+  .reloj-circulo {
+    width: min(180px, 45vh)
+  }
+
+  .reloj-interior {
+    padding: .9rem
+  }
+}
+
+/* --------------------- Microanimaciones del área personal --------------------- */
+
+@keyframes chipElegido {
+  0% {
+    transform: scale(.94)
+  }
+
+  55% {
+    transform: scale(1.05)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
+
+@keyframes mensajeEntra {
+  from {
+    opacity: 0;
+    transform: translateY(10px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes panelEntra {
+  from {
+    opacity: 0;
+    transform: translateY(8px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes estadoEntra {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(.96)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes rolEntra {
+  from {
+    opacity: 0;
+    transform: translateX(-8px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+/* Botón ocupado: giro discreto mientras se envía */
+.boton:disabled {
+  cursor: progress;
+  opacity: .75
+}
+
+.boton:disabled::after {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar .7s linear infinite
+}
+
+/* Chips y pestañas: respuesta al pulsar */
+.animo-grupo label,
+.tablist label {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease
+}
+
+.animo-grupo label:active,
+.tablist label:active {
+  transform: scale(.97)
+}
+
+.animo-grupo input:checked+label {
+  animation: chipElegido .35s ease
+}
+
+/* Chip del rol y avisos del formulario */
+.chip-rol {
+  animation: rolEntra .45s ease both;
+  transform-origin: left center
+}
+
+.form-estado:not([hidden]) {
+  animation: estadoEntra .3s ease both
+}
+
+/* Elevación suave de tarjetas, solo con ratón */
+@media (hover: hover) and (pointer: fine) {
+
+  .estrategia:hover,
+  .pausas li:hover,
+  .recursos article:hover,
+  .publico article:hover,
+  .funcion:hover,
+  .pasos li:hover {
+    box-shadow: 0 12px 30px rgba(46, 74, 98, .14)
+  }
+
+  .estrategia {
+    transition: box-shadow .2s ease
+  }
+
+  .cuenta-banner-acciones .boton:hover {
+    transform: translateY(-1px)
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animo-grupo input:checked+label,
+  .chip-rol,
+  .form-estado:not([hidden]) {
+    animation: none
+  }
+
+  .animo-grupo label,
+  .tablist label {
+    transition: none
+  }
+
+  .boton:disabled::after {
+    animation: none
   }
 }
