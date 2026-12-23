@@ -89,6 +89,8 @@ app.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
 app.get('/app.js', (req, res) => res.sendFile(path.join(config.root, 'app.js')));
 app.get('/animaciones.js', (req, res) => res.sendFile(path.join(config.root, 'animaciones.js')));
 app.get('/menu.js', (req, res) => res.sendFile(path.join(config.root, 'menu.js')));
+app.get('/bienvenida.css', (req, res) => res.sendFile(path.join(config.root, 'bienvenida.css')));
+app.get('/bienvenida.js', (req, res) => res.sendFile(path.join(config.root, 'bienvenida.js')));
 
 // Acceso público: iniciar sesión, crear cuenta y área personal.
 for (const [ruta, archivo] of [

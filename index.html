@@ -6,11 +6,24 @@
 <title>INPSICONNET · Apoyo para quienes acompañan a personas con discapacidad</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bienvenida.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<!-- Pantalla de bienvenida: cerrada por defecto, así el inicio se ve normal si JavaScript falla. -->
+<dialog id="bienvenida" class="bienvenida" aria-labelledby="bienvenida-texto">
+  <div class="bienvenida-interior">
+    <div class="bienvenida-circulo" aria-hidden="true">
+      <span class="bienvenida-anillo"></span>
+      <span class="bienvenida-globo"></span>
+    </div>
+    <p id="bienvenida-texto" class="bienvenida-texto" aria-live="polite">Tómate un momento para respirar</p>
+    <button id="bienvenida-saltar" class="bienvenida-saltar" type="button">Saltar</button>
+  </div>
+</dialog>
 
 <header>
   <div class="contenedor">
@@ -140,6 +153,7 @@
   </div>
 </footer>
 
+<script src="bienvenida.js" defer></script>
 <script src="menu.js" defer></script>
 <script src="animaciones.js" defer></script>
 <script src="app.js" defer></script>
