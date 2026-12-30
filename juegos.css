@@ -1,5 +1,4 @@
-/* Juegos breves de apoyo emocional - Área personal
-   Se apoyan en los tokens de color y radios de style.css. */
+/* Minijuegos de apoyo emocional: claros, lentos y sin competencia. */
 
 #animo.animo-con-juegos .animo-msg {
   display: none !important;
@@ -8,17 +7,17 @@
 /* ------------------------------- Diálogo ------------------------------- */
 
 .juego {
-  border: none;
-  border-radius: 28px;
-  padding: 0;
   width: min(720px, 94vw);
   max-width: calc(100vw - 1rem);
   max-height: 92vh;
   max-height: 92dvh;
+  padding: 0;
+  border: none;
+  border-radius: 28px;
   overflow: hidden;
   background: linear-gradient(180deg, #fff, var(--azul-fondo));
-  box-shadow: 0 24px 80px rgba(46, 74, 98, .3);
   color: var(--texto);
+  box-shadow: 0 24px 80px rgba(46, 74, 98, .3);
 }
 
 .juego::backdrop {
@@ -27,59 +26,84 @@
 }
 
 .juego[open] {
-  animation: juegoEntrada .3s cubic-bezier(.2, .8, .3, 1) both;
+  animation: juegoEntrada .35s ease both;
 }
 
 .juego[open]::backdrop {
-  animation: juegoFondo .3s ease both;
+  animation: juegoFondo .35s ease both;
 }
 
 .juego-interior {
   display: flex;
   flex-direction: column;
   gap: .8rem;
-  padding: clamp(1rem, 3vw, 1.6rem);
   max-height: 92vh;
   max-height: 92dvh;
+  padding: 0 clamp(1rem, 3vw, 1.6rem) 1.4rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .juego-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding: .9rem 0 .65rem;
+  background: linear-gradient(180deg, #fff 78%, rgba(255, 255, 255, 0));
+}
+
+.juego-cabecera-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .45rem;
 }
 
 .juego-etiqueta {
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: .12em;
+  color: var(--cafe-tinta);
   font-size: .74rem;
   font-weight: 700;
-  color: var(--cafe-tinta);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.juego-salir,
+.juego-terminar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .45rem 1rem;
+  border: 2px solid var(--azul-suave);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .juego-salir {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 44px;
-  padding: .35rem 1rem;
-  border-radius: 999px;
-  border: 2px solid var(--azul-suave);
   background: #fff;
   color: var(--azul-tinta);
-  font: inherit;
-  font-weight: 700;
-  font-size: .9rem;
-  cursor: pointer;
-  transition: background .15s ease;
 }
 
 .juego-salir:hover {
   background: var(--azul-suave);
+}
+
+.juego-terminar {
+  border-color: var(--cafe-tinta);
+  background: var(--cafe-tinta);
+  color: #fff;
+}
+
+.juego-terminar:hover {
+  background: #47342a;
 }
 
 .juego h2 {
@@ -94,27 +118,24 @@
 
 .juego-escena {
   position: relative;
-  min-height: 320px;
-  border-radius: var(--radio);
+  min-height: 330px;
   border: 1px solid var(--azul-suave);
-  background: linear-gradient(180deg, #fff, var(--azul-fondo));
+  border-radius: var(--radio);
   overflow: hidden;
+  background: linear-gradient(180deg, #fff, var(--azul-fondo));
   touch-action: manipulation;
 }
 
-/* ---------------------------- Mensaje final ---------------------------- */
-
 .juego-final {
   display: grid;
-  gap: .7rem;
+  gap: .85rem;
   padding: 1rem 1.2rem;
   border-left: 8px solid var(--azul-medio);
   border-radius: var(--radio);
   background: #fff;
 }
 
-.juego-final[hidden],
-.juego-apoyo[hidden] {
+.juego-final[hidden] {
   display: none;
 }
 
@@ -131,14 +152,6 @@
   margin: 0;
 }
 
-.juego-apoyo {
-  padding: .7rem .9rem;
-  border-radius: 12px;
-  background: var(--cafe-fondo);
-  color: var(--cafe-tinta);
-  font-size: .95rem;
-}
-
 .juego-acciones {
   display: flex;
   flex-wrap: wrap;
@@ -147,328 +160,561 @@
 
 .juego-acciones .boton {
   border: none;
-  font: inherit;
-  font-weight: 700;
   cursor: pointer;
 }
 
-.juego-acciones .boton.claro {
-  margin-left: 0;
+/* ----------------------------- Tranquilo/a ----------------------------- */
+
+.calma-juego,
+.aire-juego,
+.hilo-juego,
+.ventana-juego,
+.semilla-juego,
+.distancia-juego,
+.reconocer-juego,
+.refugio-juego,
+.colores-juego,
+.lupa-juego {
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+  padding: 1rem;
 }
 
-/* ---------------------------- Juego: estrellas ---------------------------- */
+.calma-halo {
+  grid-area: 1 / 1;
+  width: min(245px, 65vw);
+  aspect-ratio: 1;
+  border: 2px solid var(--azul-medio);
+  border-radius: 50%;
+  background: rgba(214, 230, 242, .45);
+  transition: transform .9s ease, background .9s ease;
+}
+
+.calma-centro {
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: min(150px, 42vw);
+  aspect-ratio: 1;
+  padding: 1rem;
+  border: 3px solid var(--cafe-medio);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff, var(--cafe-suave));
+  color: var(--cafe-tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .8s ease, background .8s ease;
+}
+
+.calma-halo.sereno,
+.calma-centro.sereno {
+  transform: scale(1.08);
+}
+
+.calma-centro.sereno {
+  background: radial-gradient(circle at 35% 28%, #fff, var(--azul-medio));
+  color: var(--azul-tinta);
+}
+
+/* ------------------------------ Cansado/a ------------------------------ */
 
 .estrellas-juego {
-  display: flex;
-  flex-direction: column;
   min-height: 330px;
 }
 
 .estrellas-cielo {
   position: relative;
-  flex: 1;
-  min-height: 230px;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 15%, #fff 0, var(--azul-fondo) 65%);
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .75) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 66%, rgba(255, 255, 255, .75) 0 2px, transparent 3px),
+    linear-gradient(180deg, #46647d, var(--azul-tinta));
 }
 
-.estrella {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  padding: 0;
-  border: none;
-  background: none;
+.estrella-cansancio {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+  padding: 1rem;
+  border: 2px solid var(--cafe-suave);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
   color: var(--cafe-medio);
   cursor: pointer;
-  translate: -50% -50%;
-  filter: drop-shadow(0 4px 8px rgba(91, 67, 51, .2));
-  animation: estrellaEntra .45s ease both, estrellaFlota 3.2s ease-in-out .45s infinite;
-  touch-action: manipulation;
+  transition: transform .8s ease, color .8s ease, background .8s ease, box-shadow .8s ease;
 }
 
-.estrella:hover {
-  color: var(--cafe-tinta);
+.estrella-cansancio:hover,
+.estrella-cansancio:focus-visible {
+  background: rgba(255, 255, 255, .2);
 }
 
-.estrella svg {
-  display: block;
+.estrella-cansancio svg {
   width: 100%;
   height: 100%;
 }
 
-.estrella path {
+.estrella-cansancio path {
   fill: currentColor;
-  stroke: var(--cafe-tinta);
+  stroke: var(--cafe-fondo);
   stroke-width: 1;
 }
 
-.estrella.atrapada {
-  animation: estrellaPop .5s ease forwards;
-  pointer-events: none;
+.estrella-cansancio.encendida {
+  color: #f4dcae;
+  background: rgba(244, 220, 174, .22);
+  box-shadow: 0 0 44px rgba(244, 220, 174, .65);
+  transform: scale(1.12);
 }
 
-@keyframes estrellaEntra {
-  from {
-    opacity: 0;
-    transform: scale(.4);
-  }
+/* ----------------------------- Abrumado/a ------------------------------ */
 
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.aire-juego {
+  background: radial-gradient(circle, #fff 0, var(--azul-fondo) 70%);
 }
 
-@keyframes estrellaFlota {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes estrellaPop {
-  to {
-    opacity: 0;
-    transform: scale(1.6) rotate(12deg);
-  }
-}
-
-.estrellas-lista {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: .45rem;
-  min-height: 74px;
-  margin: 0;
-  padding: .8rem;
-  list-style: none;
-  background: rgba(255, 255, 255, .65);
-}
-
-.estrellas-lista li {
-  padding: .25rem .75rem;
-  border-radius: 999px;
-  border: 1px solid var(--cafe-suave);
-  background: #fff;
-  color: var(--cafe-tinta);
-  font-size: .88rem;
-  animation: chipEntra .4s ease both;
-}
-
-@keyframes chipEntra {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ----------------------------- Juego: planta ----------------------------- */
-
-.planta-juego {
+.aire-circulo {
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 1rem;
-  min-height: 330px;
-  padding: 1rem .8rem;
-}
-
-.planta-pista {
-  margin: 0;
-  text-align: center;
-  font-weight: 700;
-  color: var(--cafe-tinta);
-}
-
-.planta-marco {
-  position: relative;
-  width: min(320px, 100%);
-  height: 240px;
-}
-
-.planta-maceta {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 116px;
-  height: 64px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--cafe-medio), var(--cafe-tinta));
-  clip-path: polygon(6% 0, 94% 0, 82% 100%, 18% 100%);
-}
-
-.planta-tierra {
-  position: absolute;
-  bottom: 56px;
-  left: 50%;
-  width: 100px;
-  height: 20px;
-  transform: translateX(-50%);
+  place-items: center;
+  width: min(190px, 58vw);
+  aspect-ratio: 1;
+  padding: 1rem;
+  border: 3px solid var(--azul-medio);
   border-radius: 50%;
-  background: #6E5442;
-}
-
-.planta-tallo {
-  position: absolute;
-  bottom: 64px;
-  left: 50%;
-  width: 8px;
-  height: var(--altura, 0px);
-  transform: translateX(-50%);
-  border-radius: 8px 8px 0 0;
-  background: linear-gradient(180deg, #A9C6A1, #7FA278);
-  transition: height .9s ease;
-}
-
-.planta-hoja {
-  position: absolute;
-  width: 40px;
-  height: 22px;
-  border-radius: 0 100% 0 100%;
-  background: #A9C6A1;
-  opacity: 0;
-  transform: scale(.3);
-  transition: opacity .4s ease, transform .5s ease;
-}
-
-.planta-hoja-1 {
-  left: 100%;
-  bottom: 26%;
-  border-radius: 0 100% 0 100%;
-  transform-origin: left bottom;
-}
-
-.planta-hoja-2 {
-  right: 100%;
-  bottom: 52%;
-  border-radius: 100% 0 100% 0;
-  transform-origin: right bottom;
-}
-
-.planta-tallo.con-hoja-1 .planta-hoja-1 {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.planta-tallo.con-hoja-2 .planta-hoja-2 {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.planta-flor {
-  position: absolute;
-  bottom: calc(100% - 6px);
-  left: 50%;
-  width: 58px;
-  height: 58px;
-  transform: translateX(-50%);
-  opacity: 0;
-  transition: opacity .5s ease;
-}
-
-.planta-tallo.con-capullo .planta-flor {
-  opacity: 1;
-}
-
-.planta-centro {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--cafe-medio);
-  box-shadow: inset 0 -2px 4px rgba(91, 67, 51, .25);
-  transform: translate(-50%, -50%);
-}
-
-.planta-petalo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 18px;
-  height: 26px;
-  margin: -26px 0 0 -9px;
-  border-radius: 50% 50% 45% 45%;
-  border: 2px solid var(--azul-medio);
-  background: linear-gradient(180deg, #fff, var(--azul-medio));
-  opacity: 0;
-  transform-origin: 50% 100%;
-  transform: rotate(var(--giro)) scale(.15);
-  transition: transform .6s cubic-bezier(.2, .8, .3, 1.3), opacity .4s ease;
-}
-
-.planta-tallo.con-flor .planta-petalo {
-  opacity: 1;
-  transform: rotate(var(--giro)) scale(1);
-}
-
-.planta-regar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  min-width: 180px;
-  min-height: 52px;
-  padding: .6rem 1.6rem;
-  border: none;
-  border-radius: 999px;
-  background: var(--azul-tinta);
-  color: #fff;
+  background: radial-gradient(circle at 34% 26%, #fff, var(--azul-medio));
+  color: var(--azul-tinta);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  transition: background .15s ease, transform .15s ease;
+  transform: scale(.65);
+  transition: transform 2.8s ease-in-out, box-shadow 2.8s ease-in-out, background 2.8s ease-in-out;
 }
 
-.planta-regar:hover {
-  background: #243947;
+.aire-circulo.inflado {
+  background: radial-gradient(circle at 34% 26%, #fff, #a9cbe5);
+  box-shadow: 0 16px 42px rgba(46, 74, 98, .22);
+  transform: scale(1);
 }
 
-.planta-regar:active {
-  transform: scale(.97);
+/* ----------------------------- Frustrado/a ----------------------------- */
+
+.hilo-juego {
+  background: linear-gradient(180deg, #fff, var(--cafe-fondo));
 }
 
-.planta-regar svg {
-  width: 1.2rem;
-  height: 1.2rem;
+.hilo-boton {
+  position: relative;
+  width: min(430px, 88%);
+  height: 180px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.planta-gota {
+.hilo-forma {
   position: absolute;
-  top: 16px;
-  width: 10px;
-  height: 15px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: 50%;
+  left: 8%;
+  width: 84%;
+  height: 54px;
+  border-top: 5px solid var(--cafe-medio);
+  border-bottom: 5px solid var(--azul-medio);
+  border-radius: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  transition: transform .9s ease, border-radius .9s ease;
+}
+
+.hilo-forma::before,
+.hilo-forma::after {
+  position: absolute;
+  content: "";
+  width: 66%;
+  height: 40px;
+  border-top: 5px solid var(--cafe-medio);
+  border-bottom: 5px solid var(--azul-medio);
+  border-radius: 50%;
+}
+
+.hilo-forma::before {
+  top: -2px;
+  left: 4%;
+  transform: rotate(30deg);
+}
+
+.hilo-forma::after {
+  right: 4%;
+  bottom: -2px;
+  transform: rotate(-30deg);
+}
+
+.hilo-nudo {
+  position: absolute;
+  top: 50%;
+  left: 49%;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border: 5px solid var(--cafe-tinta);
+  border-radius: 50%;
+  background: var(--cafe-fondo);
+  transform: translate(-50%, -50%);
+  transition: transform .9s ease, border-color .9s ease;
+}
+
+.hilo-extremo {
+  position: absolute;
+  right: -2%;
+  bottom: 1px;
+  width: 40px;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--azul-tinta);
+  transform: rotate(28deg);
+}
+
+.hilo-boton.desenredado .hilo-forma {
+  border-radius: 0;
+  transform: translateY(-50%) rotate(0) scale(.94);
+}
+
+.hilo-boton.desenredado .hilo-nudo {
+  border-color: var(--azul-tinta);
+  transform: translate(-50%, -50%) scale(.65);
+}
+
+/* ---------------------------- Sorprendido/a ---------------------------- */
+
+.ventana-juego {
+  background: linear-gradient(180deg, #fff, var(--azul-fondo));
+}
+
+.ventana-boton {
+  width: min(300px, 78vw);
+  height: 220px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ventana-marco {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: 12px solid var(--cafe-medio);
+  background: var(--cafe-suave);
+  box-shadow: 0 12px 26px rgba(91, 67, 51, .16);
+}
+
+.ventana-cielo {
+  position: absolute;
+  inset: 16px;
+  display: block;
+  background:
+    radial-gradient(circle at 70% 28%, #fff 0 15px, transparent 16px),
+    linear-gradient(180deg, #b9d7e9, #eaf4f8);
+}
+
+.ventana-cielo::before,
+.ventana-cielo::after {
+  position: absolute;
+  bottom: 0;
+  content: "";
+  width: 60%;
+  height: 30%;
+  border-radius: 50% 50% 0 0;
+  background: #9ab8c8;
+}
+
+.ventana-cielo::before {
+  left: -15%;
+}
+
+.ventana-cielo::after {
+  right: -15%;
+  background: #bfd0d5;
+}
+
+.ventana-cortina {
+  position: absolute;
+  top: 4px;
+  z-index: 1;
+  display: block;
+  width: 48%;
+  height: calc(100% - 8px);
+  background: linear-gradient(90deg, var(--cafe-medio), var(--cafe-suave));
+  transition: transform .9s ease;
+}
+
+.ventana-cortina-izquierda {
+  left: 4px;
+  transform-origin: left center;
+}
+
+.ventana-cortina-derecha {
+  right: 4px;
+  transform: scaleX(-1);
+  transform-origin: right center;
+}
+
+.ventana-boton.abierta .ventana-cortina-izquierda {
+  transform: translateX(-92%) scaleX(.35);
+}
+
+.ventana-boton.abierta .ventana-cortina-derecha {
+  transform: translateX(92%) scaleX(-.35);
+}
+
+/* -------------------------------- Culpa -------------------------------- */
+
+.semilla-juego {
+  background: linear-gradient(180deg, #fff, var(--cafe-fondo));
+}
+
+.semilla-maceta {
+  position: relative;
+  width: 180px;
+  height: 210px;
+  border-radius: 0 0 34px 34px;
+  background: linear-gradient(180deg, var(--cafe-medio), var(--cafe-tinta));
+  clip-path: polygon(4% 0, 96% 0, 82% 100%, 18% 100%);
+}
+
+.semilla-tierra {
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  width: 160px;
+  height: 34px;
+  border-radius: 50%;
+  background: #725746;
+}
+
+.semilla-boton {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 1;
+  min-width: 78px;
+  min-height: 52px;
+  padding: .45rem .8rem;
+  border: 2px solid var(--azul-medio);
+  border-radius: 50%;
+  background: var(--azul-suave);
+  color: var(--azul-tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: transform .8s ease, background .8s ease;
+}
+
+.semilla-boton.plantada {
+  background: #a9c6a1;
+  transform: translate(-50%, 30px) scale(.82);
+}
+
+/* -------------------------------- Repulsión ----------------------------- */
+
+.distancia-juego {
+  background:
+    radial-gradient(circle at 75% 30%, rgba(136, 186, 224, .22) 0 28px, transparent 29px),
+    linear-gradient(180deg, #fff, var(--azul-fondo));
+}
+
+.distancia-aire {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 2px solid var(--azul-suave);
+  border-radius: 50%;
+  opacity: .75;
+}
+
+.distancia-aire::before,
+.distancia-aire::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  background: var(--azul-suave);
+}
+
+.distancia-aire::before {
+  top: 24px;
+  right: 34px;
+  width: 18px;
+  height: 18px;
+}
+
+.distancia-aire::after {
+  bottom: 30px;
+  left: 38px;
+  width: 11px;
+  height: 11px;
+}
+
+.distancia-objeto {
+  position: relative;
+  z-index: 1;
+  min-width: 150px;
+  min-height: 74px;
+  padding: .7rem 1.1rem;
+  border: 2px solid var(--cafe-suave);
+  border-radius: 999px;
+  background: var(--cafe-fondo);
+  color: var(--cafe-tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 1s ease, opacity 1s ease, background 1s ease;
+}
+
+.distancia-objeto.alejado {
+  background: var(--azul-suave);
+  opacity: .55;
+  transform: translate(125px, -42px) scale(.65);
+}
+
+/* ------------------------------- Admiración ----------------------------- */
+
+.reconocer-juego {
+  background: linear-gradient(180deg, #fff, var(--cafe-fondo));
+}
+
+.reconocer-marco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(220px, 65vw);
+  aspect-ratio: 1;
+  border: 18px solid var(--cafe-medio);
+  border-radius: 18px;
+  background: var(--azul-fondo);
+  box-shadow: inset 0 0 0 8px var(--cafe-suave), 0 14px 30px rgba(91, 67, 51, .18);
+  cursor: pointer;
+  transition: box-shadow .9s ease, transform .9s ease;
+}
+
+.reconocer-figura {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
   background: var(--azul-medio);
-  animation: caerGota .9s ease-in forwards;
+  box-shadow: 0 0 0 16px rgba(136, 186, 224, .25);
+  transition: background .9s ease, box-shadow .9s ease;
 }
 
-@keyframes caerGota {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(150px);
-  }
+.reconocer-brillo,
+.reconocer-destello {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cafe-medio);
+  opacity: .55;
 }
 
-/* ---------------------------- Juego: burbujas ---------------------------- */
+.reconocer-brillo {
+  top: 28px;
+  right: 30px;
+}
+
+.reconocer-destello {
+  bottom: 28px;
+  left: 30px;
+  width: 9px;
+  height: 9px;
+}
+
+.reconocer-marco.iluminado {
+  box-shadow: inset 0 0 0 8px var(--cafe-suave), 0 0 44px rgba(201, 169, 138, .55);
+  transform: scale(1.04);
+}
+
+.reconocer-marco.iluminado .reconocer-figura {
+  background: var(--cafe-medio);
+  box-shadow: 0 0 0 16px rgba(201, 169, 138, .25), 0 0 34px rgba(201, 169, 138, .45);
+}
+
+/* -------------------------------- Seguridad ----------------------------- */
+
+.refugio-juego {
+  background: linear-gradient(180deg, #fff, var(--azul-fondo));
+}
+
+.refugio-casa {
+  position: relative;
+  width: min(240px, 70vw);
+  height: 190px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.refugio-techo {
+  position: absolute;
+  top: 7px;
+  left: 9%;
+  width: 82%;
+  height: 100px;
+  border-radius: 18px 18px 0 0;
+  background: var(--cafe-medio);
+  clip-path: polygon(50% 0, 100% 48%, 92% 58%, 50% 18%, 8% 58%, 0 48%);
+}
+
+.refugio-pared {
+  position: absolute;
+  bottom: 2px;
+  left: 15%;
+  width: 70%;
+  height: 125px;
+  border: 8px solid var(--cafe-suave);
+  border-radius: 8px;
+  background: #fff;
+  transition: background .8s ease, box-shadow .8s ease;
+}
+
+.refugio-puerta {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  height: 70px;
+  border-radius: 22px 22px 0 0;
+  background: var(--azul-tinta);
+  transform: translateX(-50%);
+}
+
+.refugio-ventana {
+  position: absolute;
+  top: 24px;
+  left: 19px;
+  width: 38px;
+  height: 38px;
+  border: 5px solid var(--azul-medio);
+  background: var(--azul-suave);
+  transition: background .8s ease, box-shadow .8s ease;
+}
+
+.refugio-casa.encendido .refugio-pared {
+  background: #fffdf8;
+  box-shadow: 0 0 38px rgba(244, 220, 174, .6);
+}
+
+.refugio-casa.encendido .refugio-ventana {
+  background: #f4dcae;
+  box-shadow: 0 0 22px rgba(244, 220, 174, .8);
+}
+
+/* ----------------------------------- Ira -------------------------------- */
 
 .burbujas-juego {
   position: relative;
@@ -481,220 +727,367 @@
   position: absolute;
   display: grid;
   place-items: center;
-  padding: .5rem;
-  border-radius: 50%;
+  min-width: 80px;
+  min-height: 80px;
+  max-width: 120px;
+  padding: .55rem;
   border: 2px solid rgba(136, 186, 224, .85);
+  border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #fff 0, rgba(214, 230, 242, .75) 55%, rgba(136, 186, 224, .55) 100%);
   box-shadow: inset -6px -8px 18px rgba(136, 186, 224, .45), 0 8px 20px rgba(46, 74, 98, .1);
   color: var(--azul-tinta);
   font: inherit;
+  font-size: .86rem;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
   cursor: pointer;
-  translate: -50% -50%;
-  animation: burbujaFlota 5s ease-in-out infinite;
-  transition: box-shadow .2s ease;
-  touch-action: manipulation;
+  transform: translate(-50%, -50%);
+  transition: opacity .7s ease, transform .7s ease, box-shadow .7s ease;
 }
 
 .burbuja:hover {
   box-shadow: inset -6px -8px 18px rgba(136, 186, 224, .45), 0 8px 24px rgba(46, 74, 98, .18);
 }
 
-.burbuja.reventada {
-  animation: burbujaPop .35s ease forwards;
+.burbuja.soltada {
+  opacity: 0;
   pointer-events: none;
+  transform: translate(-50%, -50%) scale(.58);
 }
 
-@keyframes burbujaFlota {
+/* --------------------------------- Alegría ------------------------------ */
 
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
+.colores-juego {
+  background: linear-gradient(180deg, #fff, var(--azul-fondo));
 }
 
-@keyframes burbujaPop {
-  to {
-    opacity: 0;
-    transform: scale(1.3);
-  }
-}
-
-/* --------------------------- Juego: respiración --------------------------- */
-
-.respiracion-juego {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 1.2rem;
-  min-height: 330px;
-  padding: 1.25rem;
-}
-
-.respiracion-anillo {
+.colores-figura {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: min(230px, 62vw);
+  width: min(220px, 68vw);
   aspect-ratio: 1;
-}
-
-.respiracion-circulo {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, var(--azul-medio));
-  box-shadow: 0 14px 40px rgba(46, 74, 98, .18);
-  transform: scale(.55);
-  transition: transform 4s ease-in-out;
-  will-change: transform;
-}
-
-.respiracion-texto {
-  grid-area: 1 / 1;
-  z-index: 1;
-  margin: 0;
-  padding: .45rem 1rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .9);
-  color: var(--azul-tinta);
-  font-family: Lexend, sans-serif;
-  font-weight: 600;
-  font-size: .95rem;
-  text-align: center;
-}
-
-.respiracion-puntos {
-  display: flex;
-  gap: .5rem;
-}
-
-.respiracion-puntos span {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid var(--azul-medio);
-  background: #fff;
-  transition: background .3s ease, border-color .3s ease, transform .3s ease;
-}
-
-.respiracion-puntos span.hecho {
-  background: var(--cafe-medio);
-  border-color: var(--cafe-tinta);
-  transform: scale(1.15);
-}
-
-/* ----------------------------- Juego: memoria ----------------------------- */
-
-.memoria-juego {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1rem;
-  min-height: 330px;
-  padding: 1.1rem;
-}
-
-.memoria-tablero {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.35rem, 1.5vw, .6rem);
-  width: min(420px, 100%);
-}
-
-.memoria-carta {
-  aspect-ratio: 4 / 5;
-  padding: 0;
-  border: none;
-  background: none;
+  border: 0;
+  border-radius: 42% 58% 50% 50%;
+  background: var(--azul-suave);
   cursor: pointer;
-  perspective: 600px;
-  touch-action: manipulation;
+  transform: rotate(-8deg);
+  transition: background .8s ease, transform .8s ease, box-shadow .8s ease;
 }
 
-.memoria-interior {
-  position: relative;
+.colores-parte {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform .45s ease;
+  border-radius: 50%;
+  transition: background .8s ease, transform .8s ease;
 }
 
-.memoria-carta.volteada .memoria-interior {
-  transform: rotateY(180deg);
+.colores-parte-uno {
+  top: 18%;
+  left: 18%;
+  width: 64px;
+  height: 64px;
+  background: #fff;
 }
 
-.memoria-cara {
+.colores-parte-dos {
+  right: 14%;
+  bottom: 22%;
+  width: 72px;
+  height: 72px;
+  background: var(--cafe-suave);
+}
+
+.colores-parte-tres {
+  right: 28%;
+  top: 18%;
+  width: 28px;
+  height: 28px;
+  background: var(--azul-medio);
+}
+
+.colores-figura.coloreada {
+  background: #a9c6a1;
+  box-shadow: 0 16px 36px rgba(127, 162, 120, .25);
+  transform: rotate(0) scale(1.06);
+}
+
+.colores-figura.coloreada .colores-parte-uno {
+  background: #f4dcae;
+  transform: scale(1.12);
+}
+
+.colores-figura.coloreada .colores-parte-dos {
+  background: #d89c9c;
+}
+
+.colores-figura.coloreada .colores-parte-tres {
+  background: var(--azul-tinta);
+}
+
+/* ---------------------------------- Miedo ------------------------------- */
+
+.linterna-juego {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  background: #2e4a62;
+}
+
+.linterna-fondo {
   position: absolute;
   inset: 0;
+  background:
+    radial-gradient(circle at 22% 25%, rgba(255, 255, 255, .18) 0 3px, transparent 4px),
+    radial-gradient(circle at 76% 68%, rgba(255, 255, 255, .14) 0 3px, transparent 4px),
+    linear-gradient(180deg, #2e4a62, #203645);
+}
+
+.linterna-camino {
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 72%;
+  border-radius: 50% 50% 0 0;
+  background: rgba(201, 169, 138, .3);
+  opacity: .1;
+  transform: perspective(180px) rotateX(26deg);
+  transition: opacity .9s ease;
+}
+
+.linterna-luz {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 220, 174, .7), rgba(244, 220, 174, .16) 45%, transparent 70%);
+  opacity: 0;
+  transform: translateX(-50%) scale(.7);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.linterna-boton {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  z-index: 1;
+  min-width: 150px;
+  min-height: 58px;
+  padding: .7rem 1rem;
+  border: 2px solid var(--cafe-suave);
+  border-radius: 999px;
+  background: var(--cafe-fondo);
+  color: var(--cafe-tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.linterna-juego.iluminada .linterna-luz {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.linterna-juego.iluminada .linterna-camino {
+  opacity: .65;
+}
+
+/* ------------------------------- Curiosidad ----------------------------- */
+
+.lupa-juego {
+  background: linear-gradient(180deg, #fff, var(--cafe-fondo));
+}
+
+.lupa-tarjeta {
+  position: relative;
+  width: min(190px, 60vw);
+  height: 150px;
+  border: 3px solid var(--cafe-medio);
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--azul-suave), #fff);
+  color: var(--azul-tinta);
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(91, 67, 51, .12);
+  transition: background .8s ease, transform .8s ease, box-shadow .8s ease;
+}
+
+.lupa-pregunta {
+  display: block;
+  font-family: Lexend, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 600;
+  opacity: 1;
+  transition: opacity .6s ease;
+}
+
+.lupa-hallazgo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45px;
+  height: 45px;
+  border: 4px solid var(--cafe-tinta);
+  border-radius: 50%;
+  background: #f4dcae;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.4);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.lupa-hallazgo::after {
+  position: absolute;
+  right: -20px;
+  bottom: -13px;
+  width: 28px;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--cafe-tinta);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.lupa-mango {
+  position: absolute;
+  right: -19px;
+  bottom: -19px;
+  width: 35px;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--cafe-tinta);
+  opacity: .65;
+  transform: rotate(45deg);
+}
+
+.lupa-tarjeta.descubierta {
+  background: #fffdf8;
+  box-shadow: 0 14px 30px rgba(201, 169, 138, .28);
+  transform: scale(1.04);
+}
+
+.lupa-tarjeta.descubierta .lupa-pregunta {
+  opacity: 0;
+}
+
+.lupa-tarjeta.descubierta .lupa-hallazgo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* -------------------------------- Tristeza ------------------------------ */
+
+.jardin-juego {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #d6e6f2 0 62%, #fff 62%);
+}
+
+.jardin-juego::before,
+.jardin-juego::after {
+  position: absolute;
+  top: 42px;
+  width: 78px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .68);
+  content: "";
+}
+
+.jardin-juego::before {
+  left: 16%;
+}
+
+.jardin-juego::after {
+  right: 14%;
+  top: 86px;
+  width: 56px;
+}
+
+.jardin-suelo {
+  position: absolute;
+  inset: 0;
+}
+
+.jardin-base {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  left: 7%;
+  height: 38px;
+  border-radius: 50%;
+  background: #8c6c55;
+}
+
+.jardin-semilla {
+  position: absolute;
+  z-index: 1;
   display: grid;
   place-items: center;
-  border-radius: 14px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #725746;
+  border-radius: 50%;
+  background: #725746;
+  color: #725746;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transform: translate(-50%, 50%);
+  transition: width .8s ease, height .8s ease, border-radius .8s ease, background .8s ease, transform .8s ease;
 }
 
-.memoria-dorso {
-  border: 2px solid var(--azul-medio);
-  background: linear-gradient(160deg, var(--azul-suave), #fff);
-  color: var(--azul-tinta);
+.jardin-semilla.florecida {
+  width: 42px;
+  height: 42px;
+  border-color: var(--azul-medio);
+  background: var(--azul-medio);
+  transform: translate(-50%, 50%) scale(1.05);
 }
 
-.memoria-frente {
-  border: 2px solid var(--cafe-suave);
-  background: #fff;
-  color: var(--cafe-tinta);
-  transform: rotateY(180deg);
+.jardin-semilla.florecida::before,
+.jardin-semilla.florecida::after {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--cafe-medio);
+  content: "";
+  box-shadow: 16px 0 var(--cafe-medio), 8px 13px var(--cafe-medio), 8px -13px var(--cafe-medio);
 }
 
-.memoria-carta.encontrada .memoria-frente {
-  border-color: var(--cafe-medio);
-  background: var(--cafe-fondo);
+.jardin-semilla.florecida::before {
+  transform: scale(.75);
 }
 
-.memoria-carta.encontrada {
-  animation: cartaLograda .6s ease;
+.jardin-semilla.florecida::after {
+  width: 12px;
+  height: 12px;
+  background: var(--cafe-tinta);
+  box-shadow: none;
 }
 
-.memoria-cara svg {
-  width: 52%;
-  height: 52%;
+.jardin-semilla.florecida.flor-color-2 {
+  background: #a9c6a1;
 }
 
-.memoria-aviso {
-  min-height: 1.5em;
-  margin: 0;
-  text-align: center;
-  font-weight: 700;
-  color: var(--cafe-tinta);
+.jardin-semilla.florecida.flor-color-3 {
+  background: #d89c9c;
 }
 
-@keyframes cartaLograda {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.06);
-  }
+.jardin-semilla.florecida.flor-color-4 {
+  background: #e5c57e;
 }
 
-/* ---------------------------- Entrada y móvil ---------------------------- */
+/* ---------------------------- Entrada y móvil -------------------------- */
 
 @keyframes juegoEntrada {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(.97);
+    transform: translateY(12px) scale(.98);
   }
 
   to {
@@ -713,6 +1106,22 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .juego,
+  .juego::backdrop {
+    animation: none !important;
+  }
+
+  .juego *,
+  .juego *::before,
+  .juego *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 @media (max-width: 520px) {
   .juego {
     width: 96vw;
@@ -721,54 +1130,50 @@
 
   .juego-interior {
     gap: .65rem;
-    padding: .9rem;
   }
 
-  .juego-escena {
+  .juego-escena,
+  .calma-juego,
+  .aire-juego,
+  .hilo-juego,
+  .ventana-juego,
+  .semilla-juego,
+  .distancia-juego,
+  .reconocer-juego,
+  .refugio-juego,
+  .colores-juego,
+  .lupa-juego,
+  .estrellas-juego,
+  .estrellas-cielo,
+  .burbujas-juego,
+  .linterna-juego,
+  .jardin-juego {
     min-height: 280px;
   }
 
-  .estrella {
-    width: 58px;
-    height: 58px;
+  .juego-cabecera {
+    align-items: flex-start;
+  }
+
+  .juego-cabecera-acciones {
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .juego-salir,
+  .juego-terminar {
+    min-height: 44px;
+    padding-inline: .8rem;
   }
 
   .estrellas-cielo {
-    min-height: 200px;
+    min-height: 280px;
   }
 
-  .respiracion-anillo {
-    width: min(200px, 62vw);
-  }
-
-  .juego-acciones .boton {
-    flex: 1 1 100%;
-    text-align: center;
+  .ventana-boton {
+    height: 190px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-
-  .juego[open],
-  .juego[open]::backdrop,
-  .estrella,
-  .burbuja,
-  .estrellas-lista li,
-  .memoria-carta.encontrada {
-    animation: none;
-  }
-
-  .memoria-interior,
-  .planta-tallo,
-  .planta-hoja,
-  .planta-petalo,
-  .planta-flor,
-  .respiracion-puntos span {
-    transition: none;
-  }
-}
-
-/* ------------------------------ Teléfonos ------------------------------ */
 
 @media (max-width: 380px) {
   .juego {
@@ -777,64 +1182,36 @@
   }
 
   .juego-interior {
-    gap: .55rem;
-    padding: .75rem;
-  }
-
-  .juego-escena {
-    min-height: 250px;
-    border-radius: 14px;
-  }
-
-  .juego-final {
-    padding: .8rem .9rem;
-  }
-
-  .estrella {
-    width: 52px;
-    height: 52px;
-  }
-
-  .memoria-juego {
-    padding: .6rem;
-  }
-
-  .planta-marco {
-    height: 210px;
-  }
-
-  .estrellas-lista {
-    min-height: 66px;
-    padding: .6rem;
-  }
-}
-
-/* Móvil en horizontal: diálogos compactos con scroll interno */
-@media (max-height: 500px) and (orientation: landscape) {
-  .juego,
-  .juego-interior {
-    max-height: 96dvh;
-  }
-
-  .juego-interior {
-    gap: .55rem;
-    padding: .8rem 1rem;
+    padding-inline: .75rem;
   }
 
   .juego-escena,
+  .calma-juego,
+  .aire-juego,
+  .hilo-juego,
+  .ventana-juego,
+  .semilla-juego,
+  .distancia-juego,
+  .reconocer-juego,
+  .refugio-juego,
+  .colores-juego,
+  .lupa-juego,
   .estrellas-juego,
-  .planta-juego,
+  .estrellas-cielo,
   .burbujas-juego,
-  .respiracion-juego,
-  .memoria-juego {
-    min-height: 220px;
+  .linterna-juego,
+  .jardin-juego {
+    min-height: 250px;
   }
 
-  .estrellas-cielo {
-    min-height: 150px;
+  .estrella-cansancio {
+    width: 78px;
+    height: 78px;
   }
 
-  .respiracion-anillo {
-    width: min(170px, 32vh);
+  .burbuja {
+    min-width: 68px;
+    min-height: 68px;
+    font-size: .72rem;
   }
 }

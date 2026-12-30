@@ -85,21 +85,22 @@
           <div class="animo-msg m14"><h3>Permítete sentirla</h3><p>No tienes que resolver todo hoy. Busca algo pequeño que te consuele: agua, música, una persona de confianza o una pausa de cinco minutos.</p></div>
         </div>
 
-        <dialog id="juego-emocion" class="juego" aria-labelledby="juego-titulo">
+        <dialog id="juego-emocion" class="juego" aria-labelledby="juego-titulo" aria-describedby="juego-guia">
           <div class="juego-interior">
             <div class="juego-cabecera">
               <p class="juego-etiqueta" id="juego-etiqueta">Un momento para ti</p>
-              <button id="juego-salir" class="juego-salir" type="button">Salir <span aria-hidden="true">✕</span></button>
+              <div class="juego-cabecera-acciones">
+                <button id="juego-salir" class="juego-salir" type="button">Salir</button>
+                <button id="juego-terminar" class="juego-terminar" type="button">Terminar</button>
+              </div>
             </div>
             <h2 id="juego-titulo">Juego</h2>
             <p id="juego-guia" class="juego-guia"></p>
             <div id="juego-escena" class="juego-escena"></div>
-            <div id="juego-final" class="juego-final" tabindex="-1" hidden>
-              <p id="juego-mensaje"></p>
-              <p id="juego-apoyo" class="juego-apoyo" hidden></p>
+            <div id="juego-final" class="juego-final" tabindex="-1" aria-live="polite" hidden>
+              <p id="juego-mensaje" role="status"></p>
               <div class="juego-acciones">
                 <button id="juego-otra-vez" class="boton" type="button">Jugar de nuevo</button>
-                <button id="juego-volver" class="boton claro" type="button">Volver</button>
               </div>
             </div>
           </div>

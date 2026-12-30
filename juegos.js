@@ -1,6 +1,5 @@
-/* Juegos breves de apoyo emocional para el área personal.
-   Se abren al elegir una emoción en la sección "¿Cómo llegas hoy?".
-   Sin dependencias: solo HTML, CSS y JavaScript. */
+/* Minijuegos breves de apoyo emocional para el área personal.
+   Cada emoción tiene una experiencia propia, sin competencia ni cronómetros. */
 
 (() => {
   'use strict';
@@ -16,24 +15,12 @@
     escena: document.getElementById('juego-escena'),
     final: document.getElementById('juego-final'),
     mensaje: document.getElementById('juego-mensaje'),
-    apoyo: document.getElementById('juego-apoyo'),
     salir: document.getElementById('juego-salir'),
+    terminar: document.getElementById('juego-terminar'),
     otraVez: document.getElementById('juego-otra-vez'),
-    volver: document.getElementById('juego-volver'),
   };
 
-  /* ------------------------------ Utilidades ------------------------------ */
-
   const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
-
-  function mezclar(lista) {
-    const copia = [...lista];
-    for (let i = copia.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copia[i], copia[j]] = [copia[j], copia[i]];
-    }
-    return copia;
-  }
 
   function crear(etiqueta, clase, texto) {
     const elemento = document.createElement(etiqueta);
@@ -48,581 +35,524 @@
   const SVG_ESTRELLA =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>';
 
-  const SVG_GOTA = icono(
-    '<path d="M12 3.4c3 3.6 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 3-6.7 6-10.3z"></path>'
-  );
-
-  const SVG_DORSO = icono(
-    '<path d="M12 20v-6"></path><path d="M12 14c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 16c0-3-2.2-5.2-5.2-5.2 0 3 2.2 5.2 5.2 5.2z"></path>'
-  );
-
-  const ICONOS_MEMORIA = [
-    {
-      id: 'luna',
-      nombre: 'luna',
-      svg: icono('<path d="M20.4 13.4A8.4 8.4 0 1 1 10.6 3.6a6.8 6.8 0 0 0 9.8 9.8z"></path>'),
-    },
-    {
-      id: 'hoja',
-      nombre: 'hoja',
-      svg: icono(
-        '<path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"></path><path d="M5 19c3.2-5.2 6.8-8.8 11-11"></path>'
-      ),
-    },
-    {
-      id: 'sol',
-      nombre: 'sol',
-      svg: icono(
-        '<circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"></path>'
-      ),
-    },
-    {
-      id: 'gota',
-      nombre: 'gota',
-      svg: icono(
-        '<path d="M12 3.4c3 3.6 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 3-6.7 6-10.3z"></path>'
-      ),
-    },
-  ];
-
-  /* --------------------------- Emociones y juegos --------------------------- */
-
-  const APOYO = {
-    abrumado: 'Si el agobio sigue o se hace muy intenso, cuéntaselo a alguien de confianza o a un profesional.',
-    frustrado: 'Si la frustración es muy fuerte o dura varios días, hablar con alguien de confianza o con un profesional puede aliviar.',
-    culpa: 'Si la culpa pesa mucho o dura varios días, compartirlo con alguien de confianza o con un profesional puede ayudarte.',
-    ira: 'Si el enojo se vuelve muy intenso o dura varios días, busca a alguien de confianza o a un profesional.',
-    miedo: 'Si el miedo te bloquea o dura varios días, hablarlo con alguien de confianza o con un profesional puede ayudarte.',
-    tristeza: 'Si la tristeza es muy fuerte o dura varios días, hablar con alguien de confianza o con un profesional puede sostenerte.',
-  };
-
   const EMOCIONES = {
     tranquilo: {
       nombre: 'Tranquilo/a',
-      juego: 'respiracion',
+      juego: 'calma',
       mensajes: [
-        'Qué bien que llegues en calma. Guárdala un momento más: respira a tu ritmo y llévate esta sensación contigo.',
-        'Tu calma también acompaña a los niños. Sigue respirando suave; no hay prisa por volver.',
-        'Ese equilibrio que traes hoy vale mucho. Disfrútalo sin culpa y compártelo con quien lo necesite.',
+        'Qué bien que llegues en calma. Guárdala un momento más y llévala contigo sin prisa.',
+        'Tu calma también acompaña. Disfruta este espacio y vuelve a él cuando lo necesites.',
+        'Ese equilibrio que traes hoy vale mucho. Puedes descansar en él sin tener que hacer nada más.',
       ],
     },
     cansado: {
       nombre: 'Cansado/a',
-      juego: 'memoria',
+      juego: 'estrellas',
       mensajes: [
-        'Descansar también es parte del trabajo. Hoy no tienes que con todo: elige una sola cosa y deja que el resto espere.',
-        'Tu cansancio tiene sentido: acompañar consume mucha energía. Date una pausa pequeña, pero real.',
-        'Encontraste los pares con calma. Ahora regálate otro par: una pausa y un vaso de agua.',
+        'Descansar también es parte del trabajo. Hoy puedes dejar que algo espere.',
+        'Tu cansancio tiene sentido: acompañar consume mucha energía. Date una pausa pequeña y real.',
+        'No tienes que con todo ahora. Un momento de quietud también cuenta como cuidado.',
       ],
     },
     abrumado: {
       nombre: 'Abrumado/a',
-      juego: 'respiracion',
+      juego: 'aire',
       mensajes: [
-        'No tienes que cargarlo todo a la vez. Una respiración, una cosa, luego la siguiente.',
-        'Cuando todo se junta, volver al cuerpo ayuda. Ya lo hiciste: tu respiración es un lugar al que puedes volver.',
-        'Pedir ayuda no es rendirte: es repartir el peso. Elige hoy una sola tarea y suelta lo demás un rato.',
+        'No tienes que cargarlo todo a la vez. Una respiración, una cosa y luego la siguiente.',
+        'Cuando todo se junta, volver al cuerpo ayuda. Ya encontraste un pequeño espacio para ti.',
+        'Pedir ayuda no es rendirte: es repartir el peso. Hoy puedes soltar una parte.',
       ],
     },
     frustrado: {
       nombre: 'Frustrado/a',
-      juego: 'burbujas',
+      juego: 'hilo',
       mensajes: [
-        'La frustración también es señal de que algo te importa. La soltaste un poco; ahora date margen.',
-        'No significa que lo estés haciendo mal. Haz una pausa corta y vuelve con otra mirada.',
-        'Nadie sostiene todo sin tensión. Cambia de entorno un minuto y respira antes de seguir.',
+        'La frustración también señala que algo te importa. Date margen antes de volver a intentarlo.',
+        'No significa que lo estés haciendo mal. Una pausa puede darte otra mirada.',
+        'Nadie sostiene todo sin tensión. Cambia de ritmo un momento y trátate con paciencia.',
       ],
     },
     sorpresa: {
-      nombre: 'Sorpresa',
-      juego: 'burbujas',
+      nombre: 'Sorprendido/a',
+      juego: 'ventana',
       mensajes: [
-        'Deja que lo inesperado te despierte la curiosidad, no la alarma. Respira y míralo con calma.',
-        'Las sorpresas también abren puertas. Date un momento antes de decidir qué hacer con esto.',
-        'Lo nuevo pide tiempo para procesarse. Está bien no saber todavía qué hacer.',
+        'Lo inesperado puede necesitar un momento para acomodarse. No tienes que responder de inmediato.',
+        'Date permiso para procesar la sorpresa a tu ritmo. Lo nuevo también puede esperar.',
+        'Está bien no saber todavía qué hacer con lo que pasó. Respira y observa con calma.',
       ],
     },
     culpa: {
       nombre: 'Culpa',
-      juego: 'planta',
+      juego: 'semilla',
       mensajes: [
-        'Ser cuidadoso/a contigo también es cuidar a los demás. Regaste la planta; ahora riégate tú con paciencia.',
-        'Hacer lo posible ya cuenta. Si algo salió mal, corrige lo que esté a tu alcance y suelta lo que no.',
-        'La culpa avisa, pero no tiene que quedarse. Trátate con la misma ternura que darías a otra persona.',
+        'Hacer lo posible ya cuenta. Corrige lo que esté a tu alcance y suelta lo que no.',
+        'Ser cuidadoso/a contigo también es cuidar a los demás. Merezcas la misma paciencia que ofreces.',
+        'La culpa puede avisar sin quedarse a vivir contigo. Hoy puedes empezar de nuevo con amabilidad.',
       ],
     },
     asco: {
-      nombre: 'Asco',
-      juego: 'burbujas',
+      nombre: 'Repulsión',
+      juego: 'distancia',
       mensajes: [
-        'Esa sensación también avisa de algo que te sobrepasó. Aléjate un momento y busca un espacio tranquilo.',
-        'Soltaste un poco de tensión. Toma aire fresco, agua, y dale tiempo a tu cuerpo para calmarse.',
-        'No tienes que resolverlo ahora. Vuelve a algo que te resulte agradable y seguro.',
+        'Esa sensación avisa de algo que te sobrepasó. Aléjate un momento y busca un espacio tranquilo.',
+        'No tienes que resolverlo ahora. Toma aire y vuelve a lo que te haga sentir seguro/a.',
+        'Tu cuerpo merece sentirse a salvo. Date distancia, agua o silencio, según lo que necesites.',
       ],
     },
     admiracion: {
       nombre: 'Admiración',
-      juego: 'estrellas',
+      juego: 'reconocer',
       mensajes: [
-        'Notar lo bueno en otros también te fortalece. Cuéntale a esa persona qué admiras: le alegrarás el día.',
-        'La admiración es una forma de gratitud. Guarda ese ejemplo y úsalo como impulso para ti.',
-        'Qué bonito detenerte a mirar lo que valoras. Llénate de eso un rato más.',
+        'Notar lo bueno en otras personas también te fortalece. Guarda ese ejemplo cerca.',
+        'La admiración puede convertirse en gratitud. Quédate con aquello que te inspira.',
+        'Qué bonito detenerte a mirar lo que valoras. Deja que esa luz te acompañe hoy.',
       ],
     },
     seguridad: {
-      nombre: 'Seguridad',
-      juego: 'estrellas',
+      nombre: 'Seguro/a',
+      juego: 'refugio',
       mensajes: [
-        'Confía en lo que sabes: tienes más herramientas de las que crees. Elige una y úsala con calma.',
+        'Confía en lo que sabes: tienes más herramientas de las que crees.',
         'Esa seguridad es tuya y se construye día a día. Apóyate en ella para el siguiente paso.',
-        'Cuando te sientes en tierra firme, también puedes sostener a otros. Disfruta esa base.',
+        'Cuando te sientes en tierra firme, también puedes sostenerte mejor. Disfruta esa base.',
       ],
     },
     ira: {
-      nombre: 'Ira',
+      nombre: 'Enojado/a',
       juego: 'burbujas',
       mensajes: [
-        'La rabia también avisa. La soltaste sin dañar a nadie; ahora respira lento antes de responder.',
-        'No la dirijas contra ti ni contra el niño. Un minuto de aire y vuelves con más claridad.',
-        'Sentir enojo no te hace mala persona. Sal de escena un momento y date espacio para procesarlo.',
+        'La rabia también avisa. La soltaste sin dañarte ni dañar a nadie; respira antes de responder.',
+        'Sentir enojo no te hace mala persona. Date espacio para procesarlo sin dirigirte contra ti.',
+        'No necesitas actuar desde la rabia ahora. Un poco de distancia puede devolverte claridad.',
       ],
     },
     alegria: {
       nombre: 'Alegría',
-      juego: 'estrellas',
+      juego: 'colores',
       mensajes: [
-        'Guarda este momento. Compártelo o anótalo: te servirá en los días menos ligeros.',
-        'La alegría también se cultiva. Hoy tienes unas cuantas estrellas para recordarlo.',
-        'Disfrútala sin culpa. Deja que se quede un rato más en tu día.',
+        'Guarda este momento. Puede acompañarte en los días menos ligeros.',
+        'Disfruta la alegría sin culpa. También mereces los momentos que se sienten livianos.',
+        'La alegría se puede compartir, pero no tienes que hacer nada con ella: déjala estar contigo.',
       ],
     },
     miedo: {
       nombre: 'Miedo',
-      juego: 'respiracion',
+      juego: 'linterna',
       mensajes: [
-        'Pregúntate qué está bajo tu control ahora. Solo el siguiente paso pequeño; no todos a la vez.',
-        'El miedo también protege. Ya volviste a tu respiración; desde ahí decide con calma.',
-        'No tienes que enfrentarlo todo hoy. Busca compañía si la necesitas y avanza despacio.',
+        'Pregúntate qué está bajo tu control ahora. Solo necesitas dar el siguiente paso pequeño.',
+        'El miedo también intenta protegerte. Puedes escucharlo y avanzar despacio, acompañado/a.',
+        'No tienes que enfrentarlo todo hoy. Busca compañía si la necesitas.',
       ],
     },
     curiosidad: {
       nombre: 'Curiosidad',
-      juego: 'memoria',
+      juego: 'lupa',
       mensajes: [
-        'Esa pregunta vale. Sigue explorando con calma: observar, preguntar y probar sin prisa.',
-        'Aprender también es descansar de otra forma. Disfruta el descubrimiento sin exigirte respuestas inmediatas.',
-        'Qué bonito mirar las cosas como por primera vez. Llévate esa curiosidad al resto del día.',
+        'Esa pregunta vale. Sigue explorando con calma, sin exigirte respuestas inmediatas.',
+        'Aprender también puede ser una pausa. Disfruta el descubrimiento a tu propio ritmo.',
+        'Qué bonito mirar algo como por primera vez. Llévate esa curiosidad al resto del día.',
       ],
     },
     tristeza: {
       nombre: 'Tristeza',
-      juego: 'planta',
+      juego: 'jardin',
       mensajes: [
-        'Permítete sentirla. No tienes que resolver todo hoy: agua, música, una persona de confianza o cinco minutos de pausa.',
-        'Acompañar también pesa. Regaste algo hoy; ahora cuida de ti con la misma paciencia.',
-        'Los días tristes también pasan. Haz algo pequeño que te consuele y no te quedes solo/a con esto.',
+        'Permítete sentirla. No tienes que resolver todo hoy; una pausa pequeña también puede sostenerte.',
+        'Acompañar también pesa. Cuida de ti con la misma paciencia que ofrecerías a otra persona.',
+        'Los días tristes también pasan. Busca algo pequeño que te consuele y no te quedes solo/a con esto.',
       ],
     },
   };
 
-  /* --------------------------- Juego: estrellas --------------------------- */
+  /* ------------------------------ Minijuegos ------------------------------ */
 
-  const GRATITUD = [
-    'Una persona que te escucha',
-    'Un momento de silencio',
-    'La risa de un niño',
-    'Un café calentito',
-    'Un abrazo a tiempo',
-    'La música que te calma',
-    'Tu esfuerzo de hoy',
-    'El descanso que viene',
-    'Algo que salió bien',
-  ];
+  function jugarCalma(ctx) {
+    const juego = crear('div', 'calma-juego');
+    const halo = crear('div', 'calma-halo');
+    const boton = crear('button', 'calma-centro', 'Pausa suave');
+    boton.type = 'button';
+    boton.setAttribute('aria-label', 'Tocar el centro de calma');
+    boton.setAttribute('aria-pressed', 'false');
+
+    boton.addEventListener('click', () => {
+      boton.classList.add('sereno');
+      halo.classList.add('sereno');
+      boton.setAttribute('aria-pressed', 'true');
+      boton.textContent = 'Calma';
+      ctx.terminar();
+    });
+
+    juego.append(halo, boton);
+    ctx.escena.append(juego);
+  }
 
   function jugarEstrellas(ctx) {
     const juego = crear('div', 'estrellas-juego');
     const cielo = crear('div', 'estrellas-cielo');
-    const lista = crear('ul', 'estrellas-lista');
-    lista.setAttribute('aria-live', 'polite');
-    lista.setAttribute('aria-label', 'Motivos para agradecer');
-    juego.append(cielo, lista);
+    const estrella = crear('button', 'estrella-cansancio');
+    estrella.type = 'button';
+    estrella.innerHTML = SVG_ESTRELLA;
+    estrella.setAttribute('aria-label', 'Encender la estrella');
+
+    estrella.addEventListener('click', () => {
+      estrella.classList.add('encendida');
+      estrella.setAttribute('aria-label', 'Estrella encendida');
+      ctx.terminar();
+    });
+
+    cielo.append(estrella);
+    juego.append(cielo);
     ctx.escena.append(juego);
-
-    const frases = [...GRATITUD];
-    let capturadas = 0;
-
-    const lanzar = () => {
-      if (!ctx.activo) return;
-
-      const estrella = crear('button', 'estrella');
-      estrella.type = 'button';
-      estrella.setAttribute('aria-label', 'Atrapar una estrella');
-      estrella.innerHTML = SVG_ESTRELLA;
-      estrella.style.left = `${14 + Math.random() * 72}%`;
-      estrella.style.top = `${16 + Math.random() * 68}%`;
-
-      estrella.addEventListener(
-        'click',
-        () => {
-          estrella.classList.add('atrapada');
-          lista.append(crear('li', '', frases[capturadas]));
-          capturadas += 1;
-          ctx.tiempo(() => estrella.remove(), 600);
-
-          if (capturadas >= frases.length) {
-            ctx.tiempo(() => ctx.terminar(), 900);
-          } else {
-            ctx.tiempo(lanzar, 2200);
-          }
-        },
-        { once: true }
-      );
-
-      cielo.append(estrella);
-    };
-
-    lanzar();
   }
 
-  /* ----------------------------- Juego: planta ----------------------------- */
+  function jugarAire(ctx) {
+    const juego = crear('div', 'aire-juego');
+    const circulo = crear('button', 'aire-circulo', 'Tocar');
+    circulo.type = 'button';
+    circulo.setAttribute('aria-label', 'Inflar y desinflar el círculo');
+    circulo.setAttribute('aria-pressed', 'false');
 
-  function jugarPlanta(ctx) {
-    const TOTAL = 10;
+    let inflado = false;
+    circulo.addEventListener('click', () => {
+      inflado = !inflado;
+      circulo.classList.toggle('inflado', inflado);
+      circulo.setAttribute('aria-pressed', String(inflado));
+      circulo.textContent = inflado ? 'Suelta' : 'Tocar';
+      if (!inflado) ctx.terminar();
+    });
 
-    const juego = crear('div', 'planta-juego');
-    const pista = crear('p', 'planta-pista', 'Toca “Regar” con calma y mira cómo crece.');
-    pista.setAttribute('aria-live', 'polite');
-
-    const marco = crear('div', 'planta-marco');
-    const maceta = crear('div', 'planta-maceta');
-    const tierra = crear('div', 'planta-tierra');
-    maceta.setAttribute('aria-hidden', 'true');
-    tierra.setAttribute('aria-hidden', 'true');
-
-    const tallo = crear('div', 'planta-tallo');
-    tallo.setAttribute('aria-hidden', 'true');
-
-    const flor = crear('div', 'planta-flor');
-    for (let i = 0; i < 6; i += 1) {
-      const petalo = crear('span', 'planta-petalo');
-      petalo.style.setProperty('--giro', `${i * 60}deg`);
-      flor.append(petalo);
-    }
-    flor.append(crear('span', 'planta-centro'));
-
-    tallo.append(crear('span', 'planta-hoja planta-hoja-1'), crear('span', 'planta-hoja planta-hoja-2'), flor);
-    marco.append(maceta, tierra, tallo);
-
-    const boton = crear('button', 'planta-regar');
-    boton.type = 'button';
-    boton.innerHTML = `${SVG_GOTA}<span>Regar</span>`;
-    const botonTexto = boton.querySelector('span');
-
-    juego.append(pista, marco, boton);
+    juego.append(circulo);
     ctx.escena.append(juego);
+  }
 
-    let nivel = 0;
-    let bebiendo = false;
+  function jugarHilo(ctx) {
+    const juego = crear('div', 'hilo-juego');
+    const boton = crear('button', 'hilo-boton');
+    boton.type = 'button';
+    boton.setAttribute('aria-label', 'Desenredar el hilo');
 
-    const gotas = () => {
-      for (let i = 0; i < 4; i += 1) {
-        const gota = crear('span', 'planta-gota');
-        gota.style.left = `calc(50% + ${(Math.random() - 0.5) * 70}px)`;
-        gota.style.animationDelay = `${i * 90}ms`;
-        marco.append(gota);
-        ctx.tiempo(() => gota.remove(), 1100 + i * 90);
-      }
-    };
+    const hilo = crear('span', 'hilo-forma');
+    const nudo = crear('span', 'hilo-nudo');
+    const extremo = crear('span', 'hilo-extremo');
+    hilo.append(nudo, extremo);
+    boton.append(hilo);
 
     boton.addEventListener('click', () => {
-      if (bebiendo || nivel >= TOTAL) return;
-
-      bebiendo = true;
-      nivel += 1;
-      gotas();
-      tallo.style.setProperty('--altura', `${nivel * 11}px`);
-
-      if (nivel >= 3) tallo.classList.add('con-hoja-1');
-      if (nivel >= 6) tallo.classList.add('con-hoja-2');
-      if (nivel >= 8) tallo.classList.add('con-capullo');
-
-      if (nivel === TOTAL) {
-        tallo.classList.add('con-flor');
-        botonTexto.textContent = 'Floreció';
-        pista.textContent = 'Floreció. Quédate un momento con ella.';
-        ctx.tiempo(() => ctx.terminar(), 2600);
-        return;
-      }
-
-      botonTexto.textContent = 'Bebiendo…';
-      pista.textContent = nivel >= 8 ? '¡Casi florece!' : 'La planta crece. Sigue con calma.';
-      ctx.tiempo(() => {
-        bebiendo = false;
-        botonTexto.textContent = 'Regar';
-      }, 2000);
+      boton.classList.add('desenredado');
+      boton.setAttribute('aria-label', 'Hilo desenredado');
+      ctx.terminar();
     });
+
+    juego.append(boton);
+    ctx.escena.append(juego);
   }
 
-  /* ---------------------------- Juego: burbujas ---------------------------- */
+  function jugarVentana(ctx) {
+    const juego = crear('div', 'ventana-juego');
+    const ventana = crear('button', 'ventana-boton');
+    ventana.type = 'button';
+    ventana.setAttribute('aria-label', 'Abrir la ventana');
 
-  const TENSIONES = [
-    'prisa',
-    'ruido',
-    '“debo”',
-    'culpa',
-    'multitarea',
-    '“ya”',
-    'cansancio',
-    '“no llego”',
-    'pantallas',
-    'todo junto',
-    'tensión',
-    'la prisa de otros',
-  ];
+    const marco = crear('span', 'ventana-marco');
+    const cielo = crear('span', 'ventana-cielo');
+    const cortinaIzquierda = crear('span', 'ventana-cortina ventana-cortina-izquierda');
+    const cortinaDerecha = crear('span', 'ventana-cortina ventana-cortina-derecha');
+    marco.append(cielo, cortinaIzquierda, cortinaDerecha);
+    ventana.append(marco);
 
-  const POSICIONES_BURBUJA = [
-    { x: 22, y: 24 },
-    { x: 50, y: 18 },
-    { x: 78, y: 26 },
-    { x: 20, y: 62 },
-    { x: 50, y: 68 },
-    { x: 80, y: 58 },
-  ];
+    ventana.addEventListener('click', () => {
+      ventana.classList.add('abierta');
+      ventana.setAttribute('aria-label', 'Ventana abierta');
+      ctx.terminar();
+    });
+
+    juego.append(ventana);
+    ctx.escena.append(juego);
+  }
+
+  function jugarSemilla(ctx) {
+    const juego = crear('div', 'semilla-juego');
+    const maceta = crear('div', 'semilla-maceta');
+    const tierra = crear('span', 'semilla-tierra');
+    const semilla = crear('button', 'semilla-boton', 'Semilla');
+    semilla.type = 'button';
+    semilla.setAttribute('aria-label', 'Plantar la semilla');
+    maceta.append(tierra, semilla);
+
+    semilla.addEventListener('click', () => {
+      semilla.classList.add('plantada');
+      semilla.textContent = 'Brote';
+      semilla.setAttribute('aria-label', 'Semilla plantada');
+      ctx.terminar();
+    });
+
+    juego.append(maceta);
+    ctx.escena.append(juego);
+  }
+
+  function jugarDistancia(ctx) {
+    const juego = crear('div', 'distancia-juego');
+    const aire = crear('div', 'distancia-aire');
+    const objeto = crear('button', 'distancia-objeto', 'Aléjalo');
+    objeto.type = 'button';
+    objeto.setAttribute('aria-label', 'Alejar lo que incomoda');
+
+    objeto.addEventListener('click', () => {
+      objeto.classList.add('alejado');
+      objeto.textContent = 'Más espacio';
+      objeto.setAttribute('aria-label', 'Hay más espacio');
+      ctx.terminar();
+    });
+
+    juego.append(aire, objeto);
+    ctx.escena.append(juego);
+  }
+
+  function jugarReconocer(ctx) {
+    const juego = crear('div', 'reconocer-juego');
+    const marco = crear('button', 'reconocer-marco');
+    marco.type = 'button';
+    marco.setAttribute('aria-label', 'Iluminar algo que admiras');
+
+    const brillo = crear('span', 'reconocer-brillo');
+    const figura = crear('span', 'reconocer-figura');
+    const destello = crear('span', 'reconocer-destello');
+    marco.append(brillo, figura, destello);
+
+    marco.addEventListener('click', () => {
+      marco.classList.add('iluminado');
+      marco.setAttribute('aria-label', 'Algo valioso iluminado');
+      ctx.terminar();
+    });
+
+    juego.append(marco);
+    ctx.escena.append(juego);
+  }
+
+  function jugarRefugio(ctx) {
+    const juego = crear('div', 'refugio-juego');
+    const casa = crear('button', 'refugio-casa');
+    casa.type = 'button';
+    casa.setAttribute('aria-label', 'Encender el refugio');
+
+    const techo = crear('span', 'refugio-techo');
+    const pared = crear('span', 'refugio-pared');
+    const puerta = crear('span', 'refugio-puerta');
+    const ventana = crear('span', 'refugio-ventana');
+    pared.append(puerta, ventana);
+    casa.append(techo, pared);
+
+    casa.addEventListener('click', () => {
+      casa.classList.add('encendido');
+      casa.setAttribute('aria-label', 'Refugio encendido');
+      ctx.terminar();
+    });
+
+    juego.append(casa);
+    ctx.escena.append(juego);
+  }
 
   function jugarBurbujas(ctx) {
-    const MAX = 3;
-    const TOTAL = TENSIONES.length;
-
     const juego = crear('div', 'burbujas-juego');
-    ctx.escena.append(juego);
+    const palabras = ['prisa', 'ruido', 'culpa', 'tensión', 'todo junto'];
+    const posiciones = [
+      { izquierda: 20, arriba: 25 },
+      { izquierda: 48, arriba: 18 },
+      { izquierda: 76, arriba: 28 },
+      { izquierda: 33, arriba: 68 },
+      { izquierda: 69, arriba: 67 },
+    ];
+    let pendientes = palabras.length;
 
-    const palabras = mezclar(TENSIONES);
-    const ocupados = new Set();
-
-    let aparecidas = 0;
-    let reventadas = 0;
-
-    const crearBurbuja = () => {
-      if (aparecidas >= TOTAL) return;
-      const libres = POSICIONES_BURBUJA.map((_, indice) => indice).filter((indice) => !ocupados.has(indice));
-      if (!libres.length) return;
-
-      const indice = azar(libres);
-      const posicion = POSICIONES_BURBUJA[indice];
-      const tamano = 74 + Math.round(Math.random() * 26);
-      const palabra = palabras[aparecidas];
-
+    palabras.forEach((palabra, indice) => {
       const burbuja = crear('button', 'burbuja', palabra);
       burbuja.type = 'button';
       burbuja.setAttribute('aria-label', `Soltar la burbuja: ${palabra}`);
-      burbuja.style.width = `${tamano}px`;
-      burbuja.style.height = `${tamano}px`;
-      burbuja.style.left = `${posicion.x}%`;
-      burbuja.style.top = `${posicion.y}%`;
-      burbuja.style.fontSize = tamano < 84 ? '.72rem' : '.82rem';
-      burbuja.style.animationDelay = `${(Math.random() * 2).toFixed(2)}s`;
-
-      ocupados.add(indice);
-      aparecidas += 1;
-
-      burbuja.addEventListener(
-        'click',
-        () => {
-          burbuja.classList.add('reventada');
-          ocupados.delete(indice);
-          reventadas += 1;
-          ctx.tiempo(() => burbuja.remove(), 400);
-
-          if (reventadas >= TOTAL) ctx.tiempo(() => ctx.terminar(), 900);
-        },
-        { once: true }
-      );
-
+      burbuja.style.left = `${posiciones[indice].izquierda}%`;
+      burbuja.style.top = `${posiciones[indice].arriba}%`;
+      burbuja.addEventListener('click', () => {
+        if (burbuja.disabled) return;
+        burbuja.disabled = true;
+        burbuja.classList.add('soltada');
+        burbuja.setAttribute('aria-label', 'Burbuja soltada');
+        pendientes -= 1;
+        if (!pendientes) ctx.terminar();
+      });
       juego.append(burbuja);
-    };
-
-    crearBurbuja();
-    crearBurbuja();
-
-    const reponer = () => {
-      if (!ctx.activo) return;
-      if (ocupados.size < MAX && aparecidas < TOTAL) crearBurbuja();
-      ctx.tiempo(reponer, 2000);
-    };
-
-    ctx.tiempo(reponer, 2000);
-  }
-
-  /* --------------------------- Juego: respiración --------------------------- */
-
-  function jugarRespiracion(ctx) {
-    const CICLOS = 4;
-    const FASES = [
-      { texto: 'Inhala por la nariz', ms: 4000, escala: 1 },
-      { texto: 'Sostén el aire', ms: 2000, escala: 1 },
-      { texto: 'Exhala despacio', ms: 6000, escala: 0.55 },
-    ];
-    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const juego = crear('div', 'respiracion-juego');
-    const anillo = crear('div', 'respiracion-anillo');
-    const circulo = crear('div', 'respiracion-circulo');
-    const texto = crear('p', 'respiracion-texto', 'Acomódate…');
-    texto.setAttribute('aria-live', 'polite');
-    anillo.append(circulo, texto);
-
-    const puntos = crear('div', 'respiracion-puntos');
-    puntos.setAttribute('aria-hidden', 'true');
-    const marcas = [];
-    for (let i = 0; i < CICLOS; i += 1) {
-      const marca = crear('span');
-      puntos.append(marca);
-      marcas.push(marca);
-    }
-
-    juego.append(anillo, puntos);
-    ctx.escena.append(juego);
-
-    let ciclo = 0;
-    let fase = 0;
-
-    const paso = () => {
-      if (fase === FASES.length) {
-        ciclo += 1;
-        marcas.forEach((marca, indice) => marca.classList.toggle('hecho', indice < ciclo));
-
-        if (ciclo >= CICLOS) {
-          texto.textContent = 'Muy bien. Respira a tu ritmo.';
-          ctx.tiempo(() => ctx.terminar(), 1500);
-          return;
-        }
-        fase = 0;
-      }
-
-      const actual = FASES[fase];
-      texto.textContent = actual.texto;
-      circulo.style.transitionDuration = reducido ? '0ms' : `${actual.ms}ms`;
-      circulo.style.transform = `scale(${actual.escala})`;
-
-      fase += 1;
-      ctx.tiempo(paso, actual.ms);
-    };
-
-    ctx.tiempo(paso, 1200);
-  }
-
-  /* ----------------------------- Juego: memoria ----------------------------- */
-
-  function jugarMemoria(ctx) {
-    const FRASES = ['Un par de calma.', 'Otro par. Vas bien.', 'Ya casi está.', 'Encontraste todos los pares.'];
-
-    const juego = crear('div', 'memoria-juego');
-    const tablero = crear('div', 'memoria-tablero');
-    tablero.setAttribute('role', 'group');
-    tablero.setAttribute('aria-label', 'Tablero de memoria con pares');
-    const aviso = crear('p', 'memoria-aviso', 'Toca dos cartas para buscar un par.');
-    aviso.setAttribute('aria-live', 'polite');
-    juego.append(tablero, aviso);
-    ctx.escena.append(juego);
-
-    const cartas = mezclar(ICONOS_MEMORIA.flatMap((iconoMemoria) => [iconoMemoria, iconoMemoria]));
-    let primera = null;
-    let bloqueado = false;
-    let pares = 0;
-
-    const voltear = (carta) => {
-      if (bloqueado || carta.classList.contains('volteada') || carta.classList.contains('encontrada')) return;
-
-      carta.classList.add('volteada');
-      carta.setAttribute('aria-label', `Carta con ${carta.dataset.nombre}`);
-
-      if (!primera) {
-        primera = carta;
-        return;
-      }
-
-      const segunda = carta;
-      bloqueado = true;
-
-      if (primera.dataset.icono === segunda.dataset.icono) {
-        primera.classList.add('encontrada');
-        segunda.classList.add('encontrada');
-        primera.setAttribute('aria-label', `Par encontrado: ${primera.dataset.nombre}`);
-        segunda.setAttribute('aria-label', `Par encontrado: ${segunda.dataset.nombre}`);
-        pares += 1;
-        aviso.textContent = FRASES[Math.min(pares - 1, FRASES.length - 1)];
-
-        ctx.tiempo(() => {
-          primera = null;
-          bloqueado = false;
-          if (pares === ICONOS_MEMORIA.length) ctx.tiempo(() => ctx.terminar(), 1100);
-        }, 900);
-      } else {
-        aviso.textContent = 'No era par. Sigue con calma.';
-        ctx.tiempo(() => {
-          primera.classList.remove('volteada');
-          segunda.classList.remove('volteada');
-          primera.setAttribute('aria-label', 'Carta oculta');
-          segunda.setAttribute('aria-label', 'Carta oculta');
-          primera = null;
-          bloqueado = false;
-        }, 1400);
-      }
-    };
-
-    cartas.forEach((iconoMemoria) => {
-      const carta = crear('button', 'memoria-carta');
-      carta.type = 'button';
-      carta.dataset.icono = iconoMemoria.id;
-      carta.dataset.nombre = iconoMemoria.nombre;
-      carta.setAttribute('aria-label', 'Carta oculta');
-
-      const interior = crear('span', 'memoria-interior');
-      const dorso = crear('span', 'memoria-cara memoria-dorso');
-      dorso.innerHTML = SVG_DORSO;
-      dorso.setAttribute('aria-hidden', 'true');
-      const frente = crear('span', 'memoria-cara memoria-frente');
-      frente.innerHTML = iconoMemoria.svg;
-      frente.setAttribute('aria-hidden', 'true');
-
-      interior.append(dorso, frente);
-      carta.append(interior);
-      carta.addEventListener('click', () => voltear(carta));
-      tablero.append(carta);
     });
+
+    ctx.escena.append(juego);
   }
 
-  /* --------------------------- Registro de juegos --------------------------- */
+  function jugarColores(ctx) {
+    const juego = crear('div', 'colores-juego');
+    const figura = crear('button', 'colores-figura');
+    figura.type = 'button';
+    figura.setAttribute('aria-label', 'Colorear la figura');
+
+    const parteUno = crear('span', 'colores-parte colores-parte-uno');
+    const parteDos = crear('span', 'colores-parte colores-parte-dos');
+    const parteTres = crear('span', 'colores-parte colores-parte-tres');
+    figura.append(parteUno, parteDos, parteTres);
+
+    figura.addEventListener('click', () => {
+      figura.classList.add('coloreada');
+      figura.setAttribute('aria-label', 'Figura coloreada');
+      ctx.terminar();
+    });
+
+    juego.append(figura);
+    ctx.escena.append(juego);
+  }
+
+  function jugarLinterna(ctx) {
+    const juego = crear('div', 'linterna-juego');
+    const fondo = crear('div', 'linterna-fondo');
+    const luz = crear('span', 'linterna-luz');
+    const camino = crear('span', 'linterna-camino');
+    const boton = crear('button', 'linterna-boton', 'Encender');
+    boton.type = 'button';
+    boton.setAttribute('aria-label', 'Encender la linterna');
+    juego.append(fondo, camino, luz, boton);
+
+    boton.addEventListener('click', () => {
+      juego.classList.add('iluminada');
+      boton.textContent = 'Luz encendida';
+      boton.setAttribute('aria-label', 'Linterna encendida');
+      ctx.terminar();
+    });
+
+    ctx.escena.append(juego);
+  }
+
+  function jugarLupa(ctx) {
+    const juego = crear('div', 'lupa-juego');
+    const tarjeta = crear('button', 'lupa-tarjeta');
+    tarjeta.type = 'button';
+    tarjeta.setAttribute('aria-label', 'Mirar más de cerca');
+
+    const pregunta = crear('span', 'lupa-pregunta', '?');
+    const hallazgo = crear('span', 'lupa-hallazgo');
+    const mango = crear('span', 'lupa-mango');
+    tarjeta.append(pregunta, hallazgo, mango);
+
+    tarjeta.addEventListener('click', () => {
+      tarjeta.classList.add('descubierta');
+      tarjeta.setAttribute('aria-label', 'Descubrimiento visible');
+      ctx.terminar();
+    });
+
+    juego.append(tarjeta);
+    ctx.escena.append(juego);
+  }
+
+  function jugarJardin(ctx) {
+    const juego = crear('div', 'jardin-juego');
+    const suelo = crear('div', 'jardin-suelo');
+    const posiciones = [
+      { izquierda: 20, abajo: 28 },
+      { izquierda: 42, abajo: 18 },
+      { izquierda: 64, abajo: 30 },
+      { izquierda: 80, abajo: 20 },
+    ];
+    let pendientes = posiciones.length;
+
+    posiciones.forEach((posicion, indice) => {
+      const flor = crear('button', 'jardin-semilla', '•');
+      flor.type = 'button';
+      flor.setAttribute('aria-label', 'Plantar una flor');
+      flor.style.left = `${posicion.izquierda}%`;
+      flor.style.bottom = `${posicion.abajo}%`;
+      flor.addEventListener('click', () => {
+        if (flor.disabled) return;
+        flor.disabled = true;
+        flor.classList.add('florecida', `flor-color-${indice + 1}`);
+        flor.textContent = '';
+        flor.setAttribute('aria-label', 'Flor plantada');
+        pendientes -= 1;
+        if (!pendientes) ctx.terminar();
+      });
+      suelo.append(flor);
+    });
+
+    const base = crear('span', 'jardin-base');
+    suelo.append(base);
+    juego.append(suelo);
+    ctx.escena.append(juego);
+  }
 
   const JUEGOS = {
+    calma: {
+      titulo: 'Un centro de calma',
+      guia: 'Toca el centro y regálate un momento de quietud.',
+      iniciar: jugarCalma,
+    },
     estrellas: {
-      titulo: 'Atrapa estrellas',
-      guia: 'Toca cada estrella que aparece y guarda algo por lo que agradecer.',
+      titulo: 'Una estrella para descansar',
+      guia: 'Toca la estrella y deja que ilumine tu pausa.',
       iniciar: jugarEstrellas,
     },
-    planta: {
-      titulo: 'Riega tu calma',
-      guia: 'Toca “Regar” con calma, sin prisa, hasta que la planta florezca.',
-      iniciar: jugarPlanta,
+    aire: {
+      titulo: 'Aire que entra y sale',
+      guia: 'Toca el círculo para inflarlo y volver a soltarlo.',
+      iniciar: jugarAire,
+    },
+    hilo: {
+      titulo: 'Desenreda con suavidad',
+      guia: 'Toca el nudo y deja que el hilo encuentre su camino.',
+      iniciar: jugarHilo,
+    },
+    ventana: {
+      titulo: 'Una ventana abierta',
+      guia: 'Toca la ventana y deja entrar un poco de aire nuevo.',
+      iniciar: jugarVentana,
+    },
+    semilla: {
+      titulo: 'Un comienzo pequeño',
+      guia: 'Toca la semilla y dale permiso para empezar de nuevo.',
+      iniciar: jugarSemilla,
+    },
+    distancia: {
+      titulo: 'Un poco más de espacio',
+      guia: 'Toca lo que incomoda y aléjalo con suavidad.',
+      iniciar: jugarDistancia,
+    },
+    reconocer: {
+      titulo: 'Una luz para reconocer',
+      guia: 'Toca el marco y deja brillar aquello que admiras.',
+      iniciar: jugarReconocer,
+    },
+    refugio: {
+      titulo: 'Tu lugar seguro',
+      guia: 'Toca la casa y enciende un refugio para este momento.',
+      iniciar: jugarRefugio,
     },
     burbujas: {
-      titulo: 'Suelta burbujas',
+      titulo: 'Burbujas que se van',
       guia: 'Toca las burbujas y deja ir un poco de tensión con cada una.',
       iniciar: jugarBurbujas,
     },
-    respiracion: {
-      titulo: 'Respira con el círculo',
-      guia: 'Sigue el círculo: crece cuando inhalas y se encoge cuando exhalas.',
-      iniciar: jugarRespiracion,
+    colores: {
+      titulo: 'Colores que acompañan',
+      guia: 'Toca la figura y deja que aparezca un color amable.',
+      iniciar: jugarColores,
     },
-    memoria: {
-      titulo: 'Pares tranquilos',
-      guia: 'Encuentra los pares a tu ritmo. No hay tiempo que perder.',
-      iniciar: jugarMemoria,
+    linterna: {
+      titulo: 'Una luz cercana',
+      guia: 'Toca la linterna y alumbra solamente el siguiente paso.',
+      iniciar: jugarLinterna,
+    },
+    lupa: {
+      titulo: 'Mira más de cerca',
+      guia: 'Toca la lupa y descubre un detalle sin prisa.',
+      iniciar: jugarLupa,
+    },
+    jardin: {
+      titulo: 'Un jardín que crece',
+      guia: 'Toca cada semilla y deja que el jardín se llene de flores.',
+      iniciar: jugarJardin,
     },
   };
-
-  /* ------------------------------ Partida ------------------------------ */
 
   let partida = null;
   let emocionActual = null;
@@ -631,31 +561,16 @@
   function crearPartida() {
     let activo = true;
     let terminado = false;
-    const esperas = new Set();
-
-    const limpiar = () => {
-      esperas.forEach((id) => clearTimeout(id));
-      esperas.clear();
-    };
 
     const ctx = {
       escena: refs.escena,
       get activo() {
         return activo;
       },
-      tiempo(fn, ms) {
-        const id = setTimeout(() => {
-          esperas.delete(id);
-          if (activo) fn();
-        }, ms);
-        esperas.add(id);
-        return id;
-      },
       terminar() {
         if (!activo || terminado) return;
         terminado = true;
         activo = false;
-        limpiar();
         mostrarFinal();
       },
     };
@@ -663,9 +578,7 @@
     return {
       ctx,
       cancelar() {
-        if (!activo) return;
         activo = false;
-        limpiar();
       },
     };
   }
@@ -677,13 +590,7 @@
     const opciones = emocion.mensajes.filter((mensaje) => mensaje !== ultimoMensaje[emocionActual]);
     const mensaje = azar(opciones.length ? opciones : emocion.mensajes);
     ultimoMensaje[emocionActual] = mensaje;
-
     refs.mensaje.textContent = mensaje;
-
-    const apoyo = APOYO[emocionActual];
-    refs.apoyo.textContent = apoyo || '';
-    refs.apoyo.hidden = !apoyo;
-
     refs.final.hidden = false;
     refs.final.focus();
   }
@@ -697,13 +604,13 @@
     const emocion = EMOCIONES[emocionActual];
     if (!emocion) return;
     const juego = JUEGOS[emocion.juego];
+    if (!juego) return;
 
     refs.etiqueta.textContent = `Elegiste: ${emocion.nombre}`;
     refs.titulo.textContent = juego.titulo;
     refs.guia.textContent = juego.guia;
     refs.escena.innerHTML = '';
     refs.final.hidden = true;
-    refs.apoyo.hidden = true;
     refs.mensaje.textContent = '';
 
     partida = crearPartida();
@@ -743,7 +650,9 @@
   }
 
   refs.salir.addEventListener('click', cerrarJuego);
-  refs.volver.addEventListener('click', cerrarJuego);
+  refs.terminar.addEventListener('click', () => {
+    if (partida) partida.ctx.terminar();
+  });
   refs.otraVez.addEventListener('click', iniciarPartida);
 
   dialogo.addEventListener('close', () => {
@@ -753,7 +662,6 @@
     }
   });
 
-  // Con JavaScript activo, los mensajes estáticos de la sección quedan como
-  // respaldo sin JS: ahora la conversación sigue dentro del juego.
+  // Con JavaScript activo, los mensajes estáticos quedan como respaldo sin JS.
   seccion.classList.add('animo-con-juegos');
 })();
